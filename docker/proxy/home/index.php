@@ -37,7 +37,7 @@ function instances(): array
         }
     }
     $names = array_unique($names);
-    sort($names);
+    rsort($names);
     return $names;
 }
 
@@ -45,25 +45,47 @@ $instances = instances();
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
 	<meta charset="utf-8">
 	<title>odoo instances</title>
 	<style>
-		body { font-family: sans-serif; margin: 3rem auto; max-width: 40rem; }
-		li { margin: .4rem 0; font-size: 1.2rem; }
-		code { color: #666; }
+	  :root {
+		  color-scheme: light dark;
+		  --bg: #fff;
+		  --fg: #1a1a1a;
+		  --muted: #666;
+		  --link: #0b57d0;
+	  }
+	  @media (prefers-color-scheme: dark) {
+		  :root {
+			  --bg: #16181a;
+			  --fg: #e6e6e6;
+			  --muted: #9aa0a6;
+			  --link: #8ab4f8;
+		  }
+	  }
+	  body {
+		  font-family: sans-serif;
+		  margin: 3rem auto;
+		  max-width: 40rem;
+		  background: var(--bg);
+		  color: var(--fg);
+	  }
+	  li { margin: .4rem 0; font-size: 1.2rem; }
+	  a { color: var(--link); }
+	  code { color: var(--muted); }
 	</style>
-</head>
-<body>
+  </head>
+  <body>
 	<h1>Running odoo instances</h1>
-	<?php if (!$instances): ?>
-		<p>None. Start one with <code>./o</code> from a worktree.</p>
-	<?php else: ?>
-		<ul>
-		<?php foreach ($instances as $name): ?>
-			<li><a href="//<?= htmlspecialchars($name) ?>.localhost/"><?= htmlspecialchars($name) ?></a></li>
+	  <?php if (!$instances): ?>
+	<p>None. Start one with <code>./o</code> from a worktree.</p>
+	  <?php else: ?>
+	<ul>
+	  <?php foreach ($instances as $name): ?>
+	  <li><a href="//<?= htmlspecialchars($name) ?>.localhost/"><?= htmlspecialchars($name) ?></a></li>
 		<?php endforeach ?>
-		</ul>
-	<?php endif ?>
-</body>
+	</ul>
+	  <?php endif ?>
+  </body>
 </html>
