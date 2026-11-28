@@ -46,9 +46,6 @@ create_worktrees() {
     # paths, relative to the source worktree, symlinked into the new one
     local symlinked_paths=(
         "venv"
-    )
-    # paths, relative to the source worktree, hard linked into the new one
-    local hardlinked_paths=(
         "notes/tasks.org"
     )
     local src dest name path
@@ -68,12 +65,6 @@ create_worktrees() {
         echo "Symlinking ./$path to the one of $src..."
         mkdir -p "$(dirname "$dest/$path")"
         ln -sfn "$src/$path" "$dest/$path"
-    done
-
-    for path in "${hardlinked_paths[@]}"; do
-        echo "Hard linking ./$path to the one of $src..."
-        mkdir -p "$(dirname "$dest/$path")"
-        ln -f "$src/$path" "$dest/$path"
     done
 
     echo "Worktree ready: $dest"
