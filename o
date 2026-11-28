@@ -114,7 +114,7 @@ $0 usage:
         by \"--module\"
     --worktree-src-path <path_to_original_repo>
         Sepcifies the default worktree path from where to do the worktrees
-        operations. Defaults to '../master/'
+        operations. Defaults to current (root) worktree
     --worktree <new_worktree_path>
         Creates a new worktree from the original root worktree specified by
         '--worktree-src-path'. Also creates a new worktree for each sub-repository
@@ -151,8 +151,7 @@ pull_branch=0
 pull_upgrade=0
 rebase_branch=""
 setup=0
-worktree_src_path="$(dirname "$project_dir")/../master"
-[[ -d "$worktree_src_path" ]] || worktree_src_path="$project_dir"
+worktree_src_path="$project_dir"
 worktree_path=""
 should_sync_worktrees=0
 worktree_prune=0
