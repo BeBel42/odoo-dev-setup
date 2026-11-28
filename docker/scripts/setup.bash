@@ -32,13 +32,15 @@ for i in community enterprise upgrade upgrade-util documentation; do
         git config user.email "$NGRAM@odoo.com"
     fi
 
-    # Check if the directory is already in the safe list
-    if ! git config --global --get-all safe.directory | grep -q "$ODOO_DIR/$i"; then
-        # If not, add it
-        git config --global --add safe.directory "$ODOO_DIR/$i"
-        echo "Added $ODOO_DIR/$i to safe.directory"
-    else
-        echo "$ODOO_DIR/$i is already in safe.directory"
+    if [[ $SKIP_GIT_CONFIG != 1 ]]; then
+        # Check if the directory is already in the safe list
+        if ! git config --global --get-all safe.directory | grep -q "$ODOO_DIR/$i"; then
+            # If not, add it
+            git config --global --add safe.directory "$ODOO_DIR/$i"
+            echo "Added $ODOO_DIR/$i to safe.directory"
+        else
+            echo "$ODOO_DIR/$i is already in safe.directory"
+        fi
     fi
 
     if [[ $i != "upgrade" ]] && [[ $SKIP_GIT_CONFIG != 1 ]]; then # "upgrade" has no dev repo for some reason

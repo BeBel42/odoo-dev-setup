@@ -117,7 +117,7 @@ $0 usage:
         by \"--module\"
     --worktree-src-path <path_to_original_repo>
         Sepcifies the default worktree path from where to do the worktrees
-        operations. Defaults to '../.odoo-src/'
+        operations. Defaults to '../master/'
     --worktree <new_worktree_path>
         Creates a new worktree from the original root worktree specified by
         '--worktree-src-path'. Also creates a new worktree for each sub-repository
@@ -155,7 +155,7 @@ pull_upgrade=0
 rebase_branch=""
 setup=0
 setup_skip_git_config=0
-worktree_src_path="$(dirname "$project_dir")/../.odoo-src"
+worktree_src_path="$(dirname "$project_dir")/../master"
 [[ -d "$worktree_src_path" ]] || worktree_src_path="$project_dir"
 worktree_path=""
 worktree_sync=0
