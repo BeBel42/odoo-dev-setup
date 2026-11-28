@@ -292,11 +292,13 @@ compose_file="$project_dir"/docker/docker-compose.yml
 proxy_compose_file="$project_dir"/docker/proxy/docker-compose.yml
 # one compose project per worktree, else a second stack would adopt the
 # containers of the first one
-export INSTANCE_NAME="$(basename "$project_dir")"
-# compose only accepts lowercase alphanumerics, hyphens and underscores
-# (e.g. the worktree "16.0" would be rejected because of its dot)
-compose_name="${INSTANCE_NAME,,}"
-export COMPOSE_PROJECT_NAME="odoo-dev_${compose_name//[^a-z0-9_-]/_}"
+# compose and the proxy network alias only accept lowercase alphanumerics,
+# hyphens and underscores (e.g. the worktree "16.0" would be rejected because
+# of its dot)
+instance_name="$(basename "$project_dir")"
+instance_name="${instance_name,,}"
+export INSTANCE_NAME="${instance_name//[^a-z0-9_-]/_}"
+export COMPOSE_PROJECT_NAME="odoo-dev_${INSTANCE_NAME}"
 
 # Create a new worktree of the whole project
 if [[ "$worktree_path" != "" ]]; then
