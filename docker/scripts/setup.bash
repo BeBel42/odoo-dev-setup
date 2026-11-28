@@ -41,7 +41,7 @@ for i in community enterprise upgrade upgrade-util documentation; do
         echo "$ODOO_DIR/$i is already in safe.directory"
     fi
 
-    if ! [[ $i = "upgrade" ]]; then # "upgrade" has no dev repo for some reason
+    if [[ $i != "upgrade" ]] && [[ $SKIP_GIT_CONFIG != 1 ]]; then # "upgrade" has no dev repo for some reason
         # community edition should be pushed to "odoo" git repo
         DEV_URL="git@github.com:odoo-dev/$([[ $i == 'community' ]] && echo "odoo.git" || echo "$i.git")"
         git remote add dev $DEV_URL || echo "Skipping remote creation"
