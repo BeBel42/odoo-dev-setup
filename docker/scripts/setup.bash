@@ -4,13 +4,8 @@ set -eu
 
 cd "$ODOO_DIR"
 
-# a worktree inherits the git configuration of its parent repository, so the
-# prompts can be skipped there (see "--setup-skip-git-config" in ./o)
-SKIP_GIT_CONFIG="${SKIP_GIT_CONFIG:-0}"
-if [[ $SKIP_GIT_CONFIG != 1 ]]; then
-    read -rp 'Full name (used for `git config`): ' FULL_NAME
-    read -rp 'Odoo n-gram (used for `git config`): ' NGRAM
-fi
+read -rp 'Full name (used for `git config`): ' FULL_NAME
+read -rp 'Odoo n-gram (used for `git config`): ' NGRAM
 
 # clone and setup each project
 for i in community enterprise upgrade upgrade-util documentation; do
@@ -26,24 +21,20 @@ for i in community enterprise upgrade upgrade-util documentation; do
     cd "$ODOO_DIR/$i"
 
     # To pass CLA runbot tests
-    if [[ $SKIP_GIT_CONFIG != 1 ]]; then
-        echo "Setting git user + email"
-        git config user.name "$FULL_NAME ($NGRAM)"
-        git config user.email "$NGRAM@odoo.com"
+    echo "Setting git user + email"
+    git config user.name "$FULL_NAME ($NGRAM)"
+    git config user.email "$NGRAM@odoo.com"
+
+    # Check if the directory is already in the safe list
+    if ! git config --global --get-all safe.directory | grep -q "$ODOO_DIR/$i"; then
+        # If not, add it
+        git config --global --add safe.directory "$ODOO_DIR/$i"
+        echo "Added $ODOO_DIR/$i to safe.directory"
+    else
+        echo "$ODOO_DIR/$i is already in safe.directory"
     fi
 
-    if [[ $SKIP_GIT_CONFIG != 1 ]]; then
-        # Check if the directory is already in the safe list
-        if ! git config --global --get-all safe.directory | grep -q "$ODOO_DIR/$i"; then
-            # If not, add it
-            git config --global --add safe.directory "$ODOO_DIR/$i"
-            echo "Added $ODOO_DIR/$i to safe.directory"
-        else
-            echo "$ODOO_DIR/$i is already in safe.directory"
-        fi
-    fi
-
-    if [[ $i != "upgrade" ]] && [[ $SKIP_GIT_CONFIG != 1 ]]; then # "upgrade" has no dev repo for some reason
+    if [[ $i != "upgrade" ]]; then # "upgrade" has no dev repo for some reason
         # community edition should be pushed to "odoo" git repo
         DEV_URL="git@github.com:odoo-dev/$([[ $i == 'community' ]] && echo "odoo.git" || echo "$i.git")"
         git remote add dev $DEV_URL || echo "Skipping remote creation"

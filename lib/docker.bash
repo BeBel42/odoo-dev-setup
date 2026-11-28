@@ -112,11 +112,9 @@ run_odoo() {
 }
 
 # full project setup through the setup container
-# uses the setup_skip_git_config global: when 1, the setup container does not
-# ask for the user's name and n-gram
 setup_project() {
     echo '"--setup" specified. Calling setup container...'
-    dc run --build --remove-orphans -e "SKIP_GIT_CONFIG=$setup_skip_git_config" setup
+    dc run --build --remove-orphans setup
     # files created from the container are owned by root, take them back
     echo "Setting owner of project to $USER..."
     sudo chown -R "$USER:$USER" .

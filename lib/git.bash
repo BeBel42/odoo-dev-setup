@@ -43,7 +43,12 @@ list_sub_repositories() {
 # create a worktree of the root repository $1 (and of each of its sub
 # repositories) at the path $2, then set the new worktree up
 create_worktrees() {
-    local src dest name
+    # paths, relative to the source worktree, symlinked into the new one
+    local shared_paths=(
+        "venv"
+        "notes/tasks.org"
+    )
+    local src dest name path
     src="$(cd -- "$1" &>/dev/null && pwd)"
     dest="$2"
     # a bare name is created next to the source worktree
@@ -56,12 +61,11 @@ create_worktrees() {
         add_detached_worktree "$src/$name" "$dest/$name"
     done
 
-    echo "Setting the new worktree up..."
-    (cd "$dest" && ./o --setup --setup-skip-git-config)
-
-    echo "Linking ./notes/tasks.org to the one of $src..."
-    mkdir -p "$dest/notes"
-    ln -sfn "$src/notes/tasks.org" "$dest/notes/tasks.org"
+    for path in "${shared_paths[@]}"; do
+        echo "Linking ./$path to the one of $src..."
+        mkdir -p "$(dirname "$dest/$path")"
+        ln -sfn "$src/$path" "$dest/$path"
+    done
 
     echo "Worktree ready: $dest"
 }

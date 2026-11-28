@@ -96,9 +96,6 @@ $0 usage:
 		Stops odoo after init (e.g.: to only set database)
 	--setup
 		Sets up the whole project + dependencies
-	--setup-skip-git-config
-        Skips the setup steps asking for user input for the git configuration
-		Used along \"--setup\".
 	--odoo-version
 		Show the odoo version
     --restore <restore-zip-path>
@@ -154,7 +151,6 @@ pull_branch=0
 pull_upgrade=0
 rebase_branch=""
 setup=0
-setup_skip_git_config=0
 worktree_src_path="$(dirname "$project_dir")/../master"
 [[ -d "$worktree_src_path" ]] || worktree_src_path="$project_dir"
 worktree_path=""
@@ -269,7 +265,6 @@ while [[ "$#" -gt 0 ]]; do
     --setup) setup=1 ;;
     --worktree-sync) worktree_sync=1 ;;
     --prune-worktrees) worktree_prune=1 ;;
-    --setup-skip-git-config) setup_skip_git_config=1 ;;
     --sync-community-with-enterprise) sync_community_with_enterprise=1 ;;
     --sync-enterprise-with-community) sync_enterprise_with_community=1 ;;
     --installed) installed=1 ;;
