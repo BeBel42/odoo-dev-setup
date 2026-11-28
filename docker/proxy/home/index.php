@@ -74,6 +74,16 @@ $instances = instances();
 	  li { margin: .4rem 0; font-size: 1.2rem; }
 	  a { color: var(--link); }
 	  code { color: var(--muted); }
+	  .actions { display: flex; gap: .5rem; margin: .3rem 0 .7rem; }
+	  .actions a {
+		  background: #a44586;
+		  border-radius: .5rem;
+		  padding: .3rem .6rem;
+		  font-size: 1rem;
+		  line-height: 1;
+		  text-decoration: none;
+	  }
+	  .actions a:hover { background: #8c3a72; }
 	</style>
   </head>
   <body>
@@ -83,7 +93,16 @@ $instances = instances();
 	  <?php else: ?>
 	<ul>
 	  <?php foreach ($instances as $name): ?>
-	  <li><a href="//<?= htmlspecialchars($name) ?>.localhost/"><?= htmlspecialchars($name) ?></a></li>
+	  <?php $subdomain = htmlspecialchars($name) . '.localhost'; ?>
+	  <li>
+		<a href="//<?= $subdomain ?>/"><?= htmlspecialchars($name) ?></a>
+		<div class="actions">
+		  <a href="//<?= $subdomain ?>/web/database/manager"
+			 title="Database manager">🗄️</a>
+		  <a href="//<?= $subdomain ?>/web/tests?debug=assets"
+			 title="Hoot tests">🦉</a>
+		</div>
+	  </li>
 		<?php endforeach ?>
 	</ul>
 	  <?php endif ?>

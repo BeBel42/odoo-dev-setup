@@ -118,7 +118,7 @@ $0 usage:
     --worktree <new_worktree_path>
         Creates a new worktree from the original root worktree specified by
         '--worktree-src-path'. Also creates a new worktree for each sub-repository
-    --worktree-sync
+    --sync-wortkrees
        Rebases all the parent repo's worktrees onto \"--worktree-src-path\"'s HEAD
     --prune-worktrees
         Unregisters the worktrees of '--worktree-src-path' (and of its
@@ -154,7 +154,7 @@ setup=0
 worktree_src_path="$(dirname "$project_dir")/../master"
 [[ -d "$worktree_src_path" ]] || worktree_src_path="$project_dir"
 worktree_path=""
-worktree_sync=0
+sync_wortkrees=0
 worktree_prune=0
 template=""
 save_template=""
@@ -263,7 +263,7 @@ while [[ "$#" -gt 0 ]]; do
     --debug) enable_debug=1 ;;
     --db-list) db_list=1 ;;
     --setup) setup=1 ;;
-    --worktree-sync) worktree_sync=1 ;;
+    --sync-worktrees) should_sync_worktrees=1 ;;
     --prune-worktrees) worktree_prune=1 ;;
     --sync-community-with-enterprise) sync_community_with_enterprise=1 ;;
     --sync-enterprise-with-community) sync_enterprise_with_community=1 ;;
@@ -315,8 +315,8 @@ if [[ $worktree_prune = 1 ]]; then
 fi
 
 # Move the HEAD of every worktree to the one of the source worktree
-if [[ $worktree_sync = 1 ]]; then
-    echo '"--worktree-sync" has been specified. Syncing all the worktrees...'
+if [[ $should_sync_worktrees = 1 ]]; then
+    echo '"--sync_worktrees" has been specified. Syncing all the worktrees...'
     sync_worktrees "$worktree_src_path"
     exit 0
 fi
