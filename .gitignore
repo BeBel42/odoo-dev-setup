@@ -3,6 +3,6 @@
 *.log
 tmp/
 
-/venv/
+/venv
 
 /docker/volumes/
