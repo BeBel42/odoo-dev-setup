@@ -294,14 +294,17 @@ trap "notify_script_finished" EXIT
 
 compose_file="$project_dir"/docker/docker-compose.yml
 proxy_compose_file="$project_dir"/docker/proxy/docker-compose.yml
-# one compose project per worktree, else a second stack would adopt the
-# containers of the first one
-# compose and the proxy network alias only accept lowercase alphanumerics,
-# hyphens and underscores (e.g. the worktree "16.0" would be rejected because
-# of its dot)
+# one compose project per worktree, else a second stack would adopt the containers of the first one.
+# compose and the proxy network alias reject some character. We need to sanitize them.
 instance_name="$(basename "$project_dir")"
 instance_name="${instance_name,,}"
-export INSTANCE_NAME="${instance_name//[^a-z0-9_-]/_}"
+instance_name="${instance_name//[^a-z0-9_-]/_}"
+# docker rejects hostnames over 64 bytes. So we truncate it and add a hash instead
+if [[ ${#instance_name} -gt 64 ]]; then
+    instance_hash="$(printf '%s' "$instance_name" | md5sum | cut -d' ' -f1)"
+    instance_name="${instance_name:0:59}-${instance_hash:0:4}"
+fi
+export INSTANCE_NAME="$instance_name"
 export COMPOSE_PROJECT_NAME="odoo-dev_${INSTANCE_NAME}"
 
 # Create a new worktree of the whole project

@@ -115,7 +115,7 @@ prune_worktrees() {
 # worktrees the sync must leave alone: absolute paths, or paths relative to
 # the directory the source worktree lives in (the worktrees sit next to it)
 sync_worktree_blacklist=(
-    "../notes"
+    "notes"
 )
 
 # whether the worktree at the path $1 is blacklisted
