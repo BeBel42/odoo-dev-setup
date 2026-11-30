@@ -119,5 +119,7 @@ setup_project() {
     echo "Setting owner of project to $USER..."
     sudo chown -R "$USER:$USER" .
     ln -s --force ./community/ruff.toml ./ruff.toml
+    echo 'Creating ../notes worktree...'
+    git worktree add ../notes notes
     echo "Done setting up project."
 }

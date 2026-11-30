@@ -46,7 +46,6 @@ create_worktrees() {
     # paths, relative to the source worktree, symlinked into the new one
     local symlinked_paths=(
         "venv"
-        "notes"
     )
     local src dest name path
     src="$(cd -- "$1" &>/dev/null && pwd)"
@@ -63,7 +62,8 @@ create_worktrees() {
 
     for path in "${symlinked_paths[@]}"; do
         echo "Symlinking ./$path to the one of $src..."
-        rm -rf -- "$dest/$path" && ln -sfn "$src/$path" "$dest/$path"
+        rm -rf -- "$dest/$path" # in case the dir already exists
+        ln -sfn "$src/$path" "$dest/$path"
     done
 
     echo "Worktree ready: $dest"
