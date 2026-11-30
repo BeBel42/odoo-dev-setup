@@ -111,14 +111,36 @@ prune_worktrees() {
     done
 }
 
-# every worktree of the repository $1, except the repository itself
+# worktrees the sync must leave alone: absolute paths, or paths relative to
+# the directory the source worktree lives in (the worktrees sit next to it)
+sync_worktree_blacklist=(
+    "../notes"
+)
+
+# whether the worktree at the path $1 is blacklisted
+# $2 is the directory the blacklist paths are relative to
+is_blacklisted_worktree() {
+    local path="$1" base="$2" entry
+    path="$(realpath -m -- "$path")"
+    for entry in "${sync_worktree_blacklist[@]}"; do
+        [[ "$entry" = /* ]] || entry="$base/$entry"
+        [[ "$path" = "$(realpath -m -- "$entry")" ]] && return 0
+    done
+    return 1
+}
+
+# every worktree of the repository $1, except the repository itself and the
+# blacklisted ones
 list_other_worktrees() {
-    local repo="$1" self line path
+    local repo="$1" self base line path
     self="$(cd -- "$repo" &>/dev/null && pwd)"
+    base="$(dirname "$self")"
     git -C "$repo" worktree list --porcelain | while read -r line; do
         [[ "$line" = worktree\ * ]] || continue
         path="${line#worktree }"
-        [[ "$path" = "$self" ]] || echo "$path"
+        [[ "$path" = "$self" ]] && continue
+        is_blacklisted_worktree "$path" "$base" && continue
+        echo "$path"
     done
 }
 
