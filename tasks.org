@@ -1,0 +1,1355 @@
+#+title: Tasks
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6743890][[HR] Sex in employee]] :validation:
+#+begin_src bash :results silent
+../o --checkout-community master-hr-sex_on_employee-ahnae \
+     --checkout-enterprise master-hr-sex_on_employee-ahnae \
+     --checkout-upgrade master-hr-sex_on_employee-ahnae >&2
+#+end_src
+
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/odoo/pull/304424")
+#+end_src
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/enterprise/pull/141099")
+#+end_src
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/upgrade/pull/11936")
+#+end_src
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6595203][[Time Off - Attendance] group-by show employees without assignation]] :validation:
+#+begin_src bash :results silent
+set -e
+../o --checkout-community master \
+     --checkout-enterprise master-hr-attendance-group-by-show-all-employees-dbe >&2
+../o --sync-community-with-enterprise;
+#+end_src
+
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/enterprise/pull/138660")
+#+end_src
+* DONE [[https://github.com/odoo/enterprise/pull/141277][[FIX] hr_payroll: payslip PDF name in the company language - #141277]] :validation:not_in_pipe:
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/enterprise/pull/141277")
+#+end_src
+* CHANG_REQ [[https://www.odoo.com/odoo/project/1251/tasks/6574535][[Payroll] Work schedule display issue]] :validation:
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-fix_work_schedule_wrm_hours-brsa >&2
+#+end_src
+** TODO saved pending review (SPC g R to recover it)
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/enterprise/pull/131771")
+#+end_src
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/upgrade/pull/11500")
+#+end_src
+*** TODO Oups le field doit pas etre related mais un onetoone I guess? A revoir
+* CHANG_REQ [[https://www.odoo.com/odoo/project/1251/tasks/6595289][[BE Payroll] Refactor/clean worked days methods]] :validation:
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n-be-hr-payroll-worked-days-technical-improvemnets-yoahm >&2
+#+end_src
+#+begin_src elisp :results silent
+(pr-review "https://github.com/odoo/enterprise/pull/134624")
+#+end_src
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6742705][[l10n_in_Payroll]  EPF ECR report: add ECR text file download for EPFO portal upload]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_in_hr_payroll-ecr_text_file_download-mlef >&2
+#+end_src
+** DONE revoir [[project:notes/lava-indian-report.org::3420][ma question + la reponse du llm]]
+** DONE revoir c'est du slop
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6733738][[Fleet] Enforce unique chassis number (VIN)]]
+#+begin_src bash :results silent
+../o --checkout-community master-fleet-unique_chassis_number-mlef \
+     --checkout-enterprise master >&2
+#+end_src
+* CANCEL [[https://www.odoo.com/odoo/project/1251/tasks/6434932][hr_payroll] simplify corrections in report_payslip_template.xml]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master >&2
+#+end_src
+* TODO [[https://www.odoo.com/odoo/project/1251/tasks/6737802][[Payroll][L10N_BE] Payslip adjustment wrongly added to validated payslips]]
+#+begin_src bash :results silent
+../o --checkout-community 20.0 \
+     --checkout-enterprise 20.0 >&2
+#+end_src
+** DONE regarde chatter, probably cancel it
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6723525][[Approvals] Duplicated products vanish]]
+#+begin_src bash :results silent
+../o --checkout-community 19.0 \
+     --checkout-enterprise 19.0-approvals-duplicated_approval_requests-mlef >&2
+#+end_src
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6725588][[l10n_be_hr_payroll] fix `test_multiple_13th_month_same_year` test]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-fix_13th_month_multiple_versions_test-mlef >&2
+#+end_src
+* DONE [[https://github.com/odoo/enterprise/pull/139499][[FIX] hr_payroll: pass search context to pay run control panel buttons]] :validation:not_in_pipe:
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6681828][[Payroll][L10N_BE] Personal usage of company car]] :validation:
+#+begin_src bash :results silent
+set -e
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-company_car_emp_cont-abshe >&2
+../o --sync-community-with-enterprise >&2
+#+end_src
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6705461][[l10n_be_hr_payroll] remove cp302 work entry rule parameter]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-cp302_13th_month_rule_param_to_salary_rule_category-mlef \
+     --checkout-upgrade master-l10n_be_hr_payroll-cp302_13th_month_rule_param_to_salary_rule_category-mlef >&2
+#+end_src
+** DONE PR is conflicting
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6650918][[hr_payroll_account_iso20022] drop wizard required journal_id]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_payroll-payment_report_journal_id_restrictions-mlef >&2
+#+end_src
+** DONE test UI once runbot is green (see "TESTING" section in task spec)
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6648109][⭐ Tour test runbot error]]
+#+begin_src bash :results silent
+../o --checkout-community master-hr_holidays-add_missing_test_freeze_time-mlef \
+     --checkout-enterprise master >&2
+#+end_src
+[[https://runbot.odoo.com/odoo/runbot.build.error/955111][Runbot error]]
+* DONE ⭐ [[https://www.odoo.com/odoo/project/1251/tasks/6635907][[l10n_be_hr_payroll] CP302 13th month explanations]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-cp302_13th_month_explanation-mlef >&2
+#+end_src
+** DONE ne pas oublier de retirer le commit des salary rule params une fois que [[https://www.odoo.com/odoo/project/1251/tasks/6705461][l'autre tache]] est merged
+** DONE REREAD ME j'ai rebase vite fait sur master tout est casse I guess
+** DONE Ensuite fait une review avec une IA
+** DONE tester tooltip
+** DONE it works but it's a HUGE mess
+** DONE add a test
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6632239][[hr_payroll] generate payslips at payrun creation]] :validation:difficult:
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_payroll-generate_payslip_at_payrun_creation-eian \
+     --checkout-upgrade master-hr_payroll-generate_payslip_at_payrun_creation-eian >&2
+#+end_src
+** DONE review [[https://github.com/odoo/upgrade/pull/11516][upgrade PR]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6633055][[hr_payroll] remove action_paid()]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_payroll-remove_action_paid-mlef >&2
+#+end_src
+
+* DONE ⭐ [[https://www.odoo.com/odoo/project/1251/tasks/6622003][[l10n_be_hr_payroll] store payrun fields]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-payrun_stored_fields-mlef \
+     --checkout-upgrade master-l10n_be_hr_payroll-payrun_stored_fields-mlef >&2
+#+end_src
+** DONE commit messages are wrong on enterprise + upgrade
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6093474][[l10n_be_hr_payroll] 108% worker uplift rule parameter]] :validation:
+#+begin_src bash :results silent
+../o --checkout-community 20.0 \
+     --checkout-enterprise 20.0-l10n_be_hr_payroll-uplift_rule_parameter-feraz >&2
+#+end_src
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6587751][[Time Off - Attendance] Reintroduce "group by" in gantt]]
+#+begin_src bash :results silent
+../o --checkout-community 20.0-hr_gantt-reintroduce_group_by-mlef \
+     --checkout-enterprise 20.0-hr_gantt-reintroduce_group_by-mlef >&2
+#+end_src
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6565916][[hr_payroll] Payrun steps removal follow up]]
+#+begin_src bash :results silent
+../o --checkout-community 20.0-hr_payroll-payrun_no_stepbar_follow_up-mlef \
+     --checkout-enterprise 20.0-hr_payroll-payrun_no_stepbar_follow_up-mlef >&2
+#+end_src
+Forward port:
+#+begin_src bash :results silent
+../o --checkout-community master-20.0-hr_payroll-payrun_no_stepbar_follow_up-mlef-573439-fw \
+     --checkout-enterprise master-20.0-hr_payroll-payrun_no_stepbar_follow_up-mlef-573439-fw >&2
+#+end_src
+** DONE [[https://runbot.odoo.com/runbot/bundle/master-20-0-hr-payroll-payrun-no-stepbar-follow-up-mlef-573439-fw-528767][forward port (teste l'UI)]]
+** DONE computed optimization issues
+cannot make a compute stored on stable, maybe do it in another task
+https://github.com/odoo/enterprise/pull/130442#discussion_r3979828302
+*Once you did it, go and tell the task url in the spec description*
+** DONE Review code
+** DONE fix runbot errors
+** DONE increase horizontal margin (+ see why it disappears when grouped)
+** DONE check ui one more time
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6486910][[Payroll][L10N_BE] POC payrun no stepbar]] :difficult:
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_payroll-payrun_no_stepbar-mlef \
+     --checkout-upgrade master-hr_payroll-payrun_no_stepbar-mlef >&2
+#+end_src
+[[https://app.excalidraw.com/l/65VNwvy7c4X/8KJW73zZGan][Excalidraw]]
+[[project:enterprise/hr_payroll/static/src/components/status_bubble/status_bubble.js::58][Component qui a les step bubbles]]
+[[project:enterprise/hr_payroll/models/hr_payslip_run.py::90][Where 100_version is defined]]
+[[project:enterprise/hr_payroll/models/hr_payslip_run.py::265][Where employee bubble is defined]]
+[[project:notes/lava-payrun-ui-summary.org][Org file with lava summary]]
+[[project:notes/lava-payrun-ui-summary.org][Org file with lava summary for the spec N°2]]
+[[project:enterprise/hr_payroll/views/hr_payslip_run_views.xml::111][Where "Time" Continue button is]]
+[[project:enterprise/hr_payroll/views/hr_payslip_run_views.xml::66][payslip kanban card view]]
+[[project:enterprise/hr_payroll/views/hr_payslip_views.xml::11][Where the validate button you have to move is]]
+** Trying via git revert
+=7e4e2367f17bede938bd2ed4bd9af151c3c05493 [IMP] hr_payroll: Payrun Mixin=
+** Talk avec lebm
+=payrunRecordComponentProps= + contient les params a passer dans le =Record= component (son seul role c'est de donner acces au record du payrun wooo)
+Donc tu fais ca et dedans je mets un =PayrUnButtonBox=
+
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6259306][Overview Visibility]] :validation:
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_attendance_gantt-prgo >&2
+#+end_src
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6499161][[hr_attendance] correct groups of attendance officers]]
+#+begin_src bash :results silent
+../o --checkout-community saas-19.2-hr_attendance-hr_attendance_officer_groups-mlef \
+     --checkout-enterprise saas-19.2 >&2
+#+end_src
+#+begin_src bash :results silent
+../o --checkout-community master-hr_attendance-hr_attendance_officer_groups-mlef \
+     --checkout-enterprise master >&2
+#+end_src
+[[project:community/addons/hr_attendance/security/hr_attendance_security.xml::29][Où le truc doit être changé]]
+- [[https://github.com/odoo/odoo/pull/281713/changes#diff-4b6f4473332f5e30b7d83acb51946ffa4731af0093c75954f619906010c3f8a8R28][T'as fait ca en 19.4]] pdt le forward port du truc avec les gantt views
+ #+begin_src diff
+modified   addons/hr_attendance/security/hr_attendance_security.xml
+@@ -25,7 +25,7 @@
+     <record id="group_hr_attendance_officer" model="res.groups">
+         <field name="name">Officer: Manage attendances</field>
+         <field name="sequence">10</field>
+-        <field name="implied_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_own_reader'))]"/>
++        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+         <field name="comment">The user will have access to the attendance records and reporting of employees where he's set as an attendance manager</field>
+     </record>
+ #+end_src
+ Regarde si tu peux le faire dans les autres versions.
+ Le probleme c'etait que =hr_attendance.group_hr_attendance_own_reader= ne imply pas =base.group_user= (needed for all users), mais =base.group_user= imply =hr_attendance.group_hr_attendance_own_reader= donc c'est un bon fix
+* CANCEL [[https://www.odoo.com/odoo/project/1251/tasks/6456252][[hr_attendance] Gantt crash marc demo as officer]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master >&2
+#+end_src
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6453757][[hr_attendance] Fix attendance gantt progress bar UI]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_attendance_gantt-empty_employees_progress_bar-mlef >&2
+#+end_src
+- Si il est attendance_based (version) et qu'il a 0 heures on l'afficher en jaune/orange
+[[project:enterprise/hr_attendance_gantt/static/src/attendance_gantt/attendance_gantt_model.js::82][ptet la ligne qui fait le souci]]
+* CANCEL [[https://runbot.odoo.com/odoo/runbot.build.error/944167][uninstall tests failed (runbot error)]] :not_in_pipe:
+#+begin_src bash :results silent
+../o --checkout-community 18.0 \
+     --checkout-enterprise 18.0 >&2
+#+end_src
+Steps to reproduce:
+- Install =hr_fleet,test_l10_be_hr_payroll_account=  (use the =18_fleet_test= template)
+- Uninstall =hr_fleet=
+- Reinstall =hr_fleet= -> Error
+[[project:enterprise/l10n_be_hr_payroll_fleet/__manifest__.py::8][hr_fleet gets renamed to fleet in 19.0 here]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6376147][[hr_payroll] Change behavior of extra info field]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_payroll-display_in_pdf_extra_info_behavior-mlef >&2
+#+end_src
+
+* WAIT [[https://www.odoo.com/odoo/project/1251/tasks/6159782][[l10n_be_hr_payroll] missing features in the 13th month for the CP302]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6329380][[hr_paryoll] rule parameter cache issues]]
+#+begin_src bash :results silent
+../o --checkout-community 17.0 \
+     --checkout-enterprise 17.0-rule_parameter_cache-mlef >&2
+#+end_src
+This one is because the error string changed:
+#+begin_src bash :results silent
+../o --checkout-community 18.0 \
+     --checkout-enterprise 18.0-rule_parameter_cache-mlef >&2
+#+end_src
+This one is because the @ormcache params changed + function got split:
+#+begin_src bash :results silent
+../o --checkout-community saas-19.3 \
+     --checkout-enterprise saas-19.3-rule_parameter_cache-mlef >&2
+#+end_src
+** NOTE bedo etait pas chaud que je fixe sur 16.0. Donc euuh ben on va faire le patch a partir de 17.0 I guess
+** DONE tests
+* WAIT [[https://www.odoo.com/odoo/project/1251/tasks/6317856][[l10n_be_hr_payroll] cp302 13th month partial incapacities]]
+#+begin_src bash :results silent
+../o --checkout-community 20.0 \
+     --checkout-enterprise 20.0-l10n_be_hr_payroll-cp302_13th_month_partial_incapacities-mlef >&2
+#+end_src
+En fait c'est pas MEDIC01 et les total incapacity codes qu'on peut mettre dans le calendar.
+C'est juste Partial Incapacity et un point c'est tout. Ca simplifie de fou la tache
+** WAIT faudra utiliser les salary rule categories pour le forward port de master apres la tache non assimilable days as ssalary rule category
+** DONE incapacity 66%
+Y a un débat que c'est ce que je pensais avec problème de mobilité et pas just 66% de congé par semaine
+Bon ben finalement utilise juste le code partial incapacity et on va call it a day
+** DONE investigate WTF does MEDIC01 get converted to LEAVE110 when we change the resource_calendar_id?
+#+begin_src python
+# should not affect 2024's computation as no partial incapacities are
+# consecutive to this total incapacity
+self._create_leave_from_we_type_code(
+    employee, 'MEDIC01',  # total incapacity
+    date_from=date(2023, 3, 3),  # friday
+    date_to=date(2023, 3, 3),
+)
+
+payslip_december_2024.compute_sheet()
+thirteen_month = payslip_december_2024.line_ids.filtered_domain([['code', '=', 'CP302THIRTEEN']]).total
+self.assertAlmostEqual(expected_13th_month, thirteen_month, msg="""
+A total incapcity in the previous year, that is not consecutive to any partial
+incapacity, should not influence the partial incapacity assimilation.
+""")
+#+end_src
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6314432][[l10n_be_hr_payroll] no seniority restriction on ext personnel]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-cp302_13th_month_ext_limit-mlef >&2
+#+end_src
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6311159][[sale_project] invalid field runbot error]]
+#+begin_src bash :results silent
+../o --checkout-community saas-19.3-sale_project-comodel_test_error-mlef \
+     --checkout-enterprise saas-19.3 >&2
+#+end_src
+Third world 4g. You just need to push + create PR
+* DONE [[https://github.com/odoo/enterprise/pull/113973][review gantt tasks employee public]] :validation:not_in_pipe:
+#+begin_src bash :results silent
+../o --checkout-community saas-19.2 \
+     --checkout-enterprise saas-19.2-hr-holidays-gnatt-domain-maji >&2
+#+end_src
+** It led to [[https://github.com/odoo/odoo/pull/261937][this PR]] being made with bedo
+
+* DONE Calculs de fiches pour david et partena :not_in_pipe:
+template: =partena_payslips=
+#+begin_src bash :results silent
+../o -m l10n_be_hr_payroll,fleet
+#+end_src 
+- premier cas il est a 5km a 24 cents (old param value?). Il faut rajouter une entree salariale sur la payslip en plus
+- Tu peux installer le module Test Belgian Payroll
+- Les categories c'est pour les ouvriers, mais ptet que ca change pas les payslips (fingers crossed on sait pas), prcq on a pas les memes, une tache arrive bientot
+- Voiture:
+  - type de carburant 5 = Hybride/Essence
+  - Type d'usage = Prive + domicile/travail (mixte)
+  
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6068542][[l10n_be_hr_payroll] Quarterly special social contribution payment]] :difficult:
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-quarterly_csss-mlef \
+     --checkout-upgrade master-l10n_be_hr_payroll-quarterly_csss-mlef >&2
+#+end_src
+[[project:enterprise/l10n_be_hr_payroll/models/hr_payslip.py::1049][special social cot function]]
+** DONE migration still targeting 19.4
+** DONE dmfa tests failing
+** DONE rajouter CP302THIRTEEN dans le calcul + tests
+** [X] [[project:notes/partena-csss-questions.org::70][mail questions partena]]
+*** DONE Mettre CSSS sur termination fees a calculer sur l'IRC (Indemnite de rupture de contract)
+- Genre le montant du preavis qu'on donne si le travailleur le preste pas ou partiellement
+- [[project:notes/partena-csss-questions.org::51][Mais elle elle doit genre etre repartie par trimestre]]
+*** DONE J'ai fait l'IRC repartie par trimestre et tout, j'ai teste pour la notice period with full respect, and without respect, but I commented out the attempt to test with the partial notice respect (not done) (it does not work, [[https://discord.com/channels/@me/1401918106942574764/1507306438417059920][ND_WEEK is zero in my tests]]), you'll have to figure out something lol
+*** DONE CSSS doit aussi etre calculee sur les deux holiday attests (N et N-1) sur le =PAY_SIMPLE=. C'est le simple pecule de vacance.
+- N = Jours qu'on accumule pour l'an prochain ([[project:notes/partena-csss-questions.org::101][Pecule de sortie anticipee]])
+- N-1 = Jour qu'on a accumule l'annee d'avant qu'on peut utiliser mtn ([[project:notes/partena-csss-questions.org::95][Pecule de sortie annee en cours]])
+  Pour faire tout ca, tu faire une end of collaboration -> generate holiday attests -> set /Right to time off/ (jours de conges legaux auxquels tu as droit) and set /Time off already taken/ en salary inputs manuellement. Ouais bizarre.
+**** DONE C'est fait mais il manque des tests
+*** [X] [[project:notes/partena-csss-questions.org::12][Ne pas recorriger la CSSS si fait après cloture fiscale]]
+**** DONE Y a pas moyen donc faudra mettre ca dans la spec et voir pour que les POs creent une tache
+** DONE tester dans l'ui
+** DONE voir msg avec bedo, + stash sur enterprise
+** DONE prendre nouveau doc + up to date et le mettre dans la tache (page 7 est celle qui est interessante)
+** DONE revenir sur old rule param pour le faire sur les anciennes versions
+** Talk with damien
+Au lieu de faire CSS mensuelle puis trimestrielle, tu peux faire:
+- Tu prends tous les salaires bruts du trimestre (meme dans le futur)
+- Tu appliques la CSS trimestrille sur la valeur (meme si premier mois, osef)
+- Tu auras un meilleur montant qui fonctionne aussi pour les corrections.
+- [[https://www.odoo.com/odoo/project/1251/tasks/5976407][Romain fait la meme]], donc stv tu peux lui demander pour voir si y a des trucs bizarres a faire
+** DONE quand faire quadrimestre
+- Tu le fais juste sur la dmfa ou sur les termination fees, sinon, mensuel
+** DONE damien a demande de extraire function pour trucs de trimestre jsp
+** DONE relire code
+** DONE rename all occurences of "special social cotisation" to "special social contribution"
+** DONE y a rien sur la PFA lol faut aussi mettre + tester
+** CANCEL Quand on génère plusieurs payslips à la fois (e.g.: les deux holiday attests), ils sont computed en même temps et c'est pas bon.
+Il faut prévenir l'user que il faut les faire une par une. Genre avec un warning.
+regarde pour [[project:enterprise/l10n_be_hr_payroll/data/hr_payroll_warning_data.xml::713][_issue_l10n_be_draft_payslips_by_departure]] et améliore la fonction pour que toutes les payslips du genre qui sont en draft et qui ont pas le =self.create_date= le plus petit aient le warning. Change ptet le message pour le rendre + explicite.
+*** CANCEL avec =self.create_date=, le problème c'est que si le mec il validate la pasylip + vielle, alors le warning disparait (alors qu'il devrait rester tant que le mec a pas recompte). Tu peux fix ça en utilisant =compute_date= mais c'est un field.Date et pas datetime. Faudrait voir pour changer ça
+Tu peux le faire gogo gadgeto upgrade script
+** DONE Faire rapport à David pour qu'il l'envoie aux RH de ce qu'on a mal fait [[https://discord.com/channels/@me/1420677058845212764/1506661389639487610][voir discord message]]
+** DONE See [[https://github.com/odoo/odoo/pull/254218/changes#r3317499615][pfa github review]] to apply it as well on your copy of the =_get_work_hours_count= function
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6041052][[l10n_be_hr_payroll] Traceback when generating payslip for cp302]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_be_hr_payroll-fix_cp302_compute_payslip_traceback-mlef >&2
+#+end_src 
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/6037156][[hr_work_entry] prevent duplicate work entry codes in same country]]
+#+begin_src bash :results silent
+../o --checkout-community saas-19.2-prevent_duplicate_work_entry_codes-mlef \
+     --checkout-enterprise saas-19.2 >&2
+#+end_src 
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5477296][[Payroll][L10]End of year Bonus - Fond Horeca]] :difficult:
+#+begin_src bash :results silent
+../o --checkout-community master-l10n_be_hr_payroll-add_cp302_thirteen_month-mlef \
+     --checkout-enterprise master-l10n_be_hr_payroll-add_cp302_thirteen_month-mlef >&2
+#+end_src 
+[[https://drive.google.com/file/d/1i8bj425ccEW0ZGvNSaQvEV6VIedmLYCS/view][Sectorial Documentation]]
+[[https://docs.google.com/document/d/1gCgYoND-0OURJrXdt25oMKDhdTONHw1V/edit][Partena Engine technical documentation]]
+[[https://www.odoo.com/odoo/action-5066/44834][Payroll Engine Documentation]]
+[[project:enterprise/l10n_be_hr_payroll/data/l10n_be_joint_committee_data.xml::538][Joint Committee 302]]
+[[project:enterprise/l10n_be_hr_payroll/models/hr_payslip.py::621][Where 13th month is computed for cp200]]
+- Tu assignes les joint committees aux salary rules via =l10n_be_joint_committee_ids= sur =hr.salary.rule=
+- Meme si tu travaillles sur cp302, tu mets tout ca dans le folder =cp200=. Ils vont bouger tout ca plus tard
+  [[project:enterprise/hr_payroll/views/report_payslip_templates.xml::106][Where a category (e.g. Earnings) is defined for payslip pdf]]
+** Talk avec arpi
+- Tu fais dans le xml un hr.salary.rule avec le field joint_comittee_ids vers le 302 joint committee
+- Tu dois juste renommer le [[project:enterprise/l10n_be_hr_payroll/data/hr_payroll_structure_data.xml::107][payroll structure de cp200]] pour que ce soit pour la belgique en general (change pas le xmlid par contre)
+- Puis, tu dois juste creer [[project:enterprise/l10n_be_hr_payroll/data/cp200/employee_thirteen_month_data.xml::17][des rules]] specifique au cp302 en assignant leur =joint_committee_ids= a cp302. Si une rule ne doit pas se mettre au cp302, alors tu peux metter le =joint_committee_ids= a cp200 au lieu de =False= (prcq False == toutes les CP)
+
+** Test from UI
+- Employees app
+  - Creer employee dans enterprise BE, go to Payroll tab
+  - Set contract to like years ago
+  - Wage to like 4000
+  - Pay Category => CP200 BE (ne change pas ca, ca va etre removed)
+  - Joint Committee => 302
+- Payroll app
+  - Payslips > Payslips > New Off Cycle
+  - Pay Structure => /Belgium: End of year bonus/
+  - Period => from 1st to 31st of december of the year you want
+  - Compute
+  - Go on Salary Computation tab and tadaa
+** Talk avec Damien
+- Tu dois juste ajouter le /Fond Horeca/ partner au =partner_id= du salary_rule qui represente le net salary. (pour l'etape qui parle de ca)
+  (tu dois faire une nouvelle rule pour que ce soit juste cp302, et mettre la salary rule du net salary d'avant a juste pour cp200)
+** again talk avec Damien
+*** DONE La prime de fin d'annee elle apparaitra que sur la payslip du mois de decembre et sur une categorie differente genre "Extra Information".
+- Une ONSS rule c'est une payslip rule qui doit etre payee par l'employeur mais qui apparait pas sur la payslip.
+- Le truc de 12% c'est tous les mois que l'employeur doit payer mais la PFA c'est juste decembre
+*** DONE Regarder modalite d'octroi de la PFA pour voir si tu fais aussi pour ceux qui commencent apres janvier (genre ce serait 12% aussi?)
+*** DONE Aussi ajouter ce truc de extra info si il est vire / demissionne (Termination Fees structure)
+** TODOS
+*** [X] Create 1 rule that should be applied only on December to compute the net amount of the PFA. This rule should not impact GROSS --> NET of employee.
+    Computation is defined in the documentation.
+**** [X] mockup: https://drive.google.com/file/d/1AtyUQfvHYRivadwV0UQKDdQsUKM97fir/view?usp=drivesdk 
+**** [X] it should not appear in the payslip table but in a dedicated section
+*** [X] Create a similar rule in the end of contract structure (in case the contracts is ended we should pay part of the EOY bonus)
+**** [X] Rename structure CP200: Employees Termination Fees --> Belgium: Termination fees
+*** [X] Create an archived Partner in data (archived so the user don't see it) for the "Fond Horeca" and...
+*** [X] ...link that partner to the rule computing the end of year bonus in order to be able to extract the result of this rule.
+*** [X] The rule should be linked to Joint committee 302.
+*** [X] The amount is not paid by employer but by the fund (should not impact the net)
+*** [X] The amount of the monthly contribution must impact the CSS rule (cotisation speciale à la securité sociale)
+**** message discord de GMF
+Oui, ok
+j'ai l'explication
+La Cotisation Spéciale de Sécurité Sociale (CSSS)
+La "cotisation spéciale de sécurité sociale" est un prélèvement progressif instauré en 1994 qui s'applique sur l'ensemble des revenus annuels du foyer fiscal.
+
+Retenue mensuelle : Elle est prélevée chaque mois sur le salaire.
+
+Impact sur le 13ème mois : Puisque le 13ème mois augmente le revenu brut total du mois où il est versé, il peut entraîner un passage dans une tranche supérieure de calcul pour la cotisation spéciale de ce mois-là.
+DONC
+on est en décembre, tu es payé 4000€ brut
++ 3500€ de 13eme mois
+normalement ta cotisation CSSS est calculée sur 4000
+mais dans ce cas, tu dois la calculer sur 7500€
+l'employé va pas toucher 7500€ mais sa cotisation sera calculé sur cette base là
+
+*** [X] On monthly worker pay, a rule should be computed to make a provision to be paid to the horeca fund
+**** [X] This rule has no impact on employee salary --> put it with employer ONSS rules (at the end of the payslips, should not appear to employee on pdf)
+**** [X] Computed as 12% of the SALARY category (SALARY category = salary amount for which the employee has to pas ONSS taxes)
+*** [X] That rule (maybe the PFA and not the monthly contribution) should be between =Accounting: Remuneration= and =Accounting: ONSS Basic (Empployer)=
+*** [X] Flexi-job and student must be excluded from the 2 rules (no monthly provision & no pfa)
+    Dimona category= STU & FLX
+** Talk
+*** [X] Rajouter "Accounting:" devant le nom de tes rules
+*** La rule des PFA doit se faire une peu comme les meal vouchers prcq les meal vouchers c'est aussi un third party qui fait ca.
+*** /Termination fees/ c'est la payslip de quand t'es vire
+*** Les PFA il prennent le Gross yearly salary
+** Reading [[https://drive.google.com/file/d/1i8bj425ccEW0ZGvNSaQvEV6VIedmLYCS/view][Sectorial Documentation]]
+** Reading [[https://www.lacsc.be/la-csc/secteurs/alimentation-et-horeca/secteurs/302-00-horeca/campagnes/primes-horeca#qui-a-droit---une-prime-de-fin-d-ann-e-dans-l-horeca][CSC Documentation]]
+#+begin_quote
+Avez-vous droit à une prime de fin d'année en cas de licenciement ?
+Licenciement par l’employeur
+Le travailleur est licencié par l’employeur ; il conserve le droit à la prime de fin d’année (sauf en cas de licenciement pour motif grave) s’il a travaillé au moins 2 mois ininterrompus chez l’employeur.
+
+Démission du travailleur
+Les travailleurs qui quittent volontairement l’entreprise n’ont pas droit à la prime de fin d’année, quelle que soit leur ancienneté, sauf :
+
+    lorsque la démission est donnée le 31 décembre (après avoir terminé le service, selon son horaire) ;
+    lorsque le préavis effectivement presté prend fin au plus tôt le 31 décembre ;
+    lorsque, à la demande de l’employeur, le préavis ne doit pas être presté et qui prend fin au plus tôt le 31 décembre.
+#+end_quote
+
+** Talk avec BEDO
+- Pour savoir si employee est part time ou full time, tu peux regarder son calendar (genre y aura un truc par eg 80% pour 4/5ieme)
+- Pour virer un employee tu vas sur Employees / End Collaboration et paf plein de trucs
+- version.date_version_end c'est pour la version juste 
+- version.date_contract_end c'est fin de contract vraiment
+Pour savoir le preavis c'est employee.start/end_notice_period
+
+** Talk avec gmf
+Faut pas refaire ta logique pour le treizieme mois. Faut repartir sur le code de la cp200
+On supporte le salaires horaires et les salaires mensuels fixes. C'est le "Wage Type"
+Tous les trucs du genre tu es away pour ton service militaire, petit chomage et tout c'est des *work entry types*
+** Assimilated and prested months
+Assimilated:
+- Congés payés (vacances annuelles).
+- Congé de maladie (souvent limité à 60 jours/an).
+- Congé de maternité/paternité. (PAS PARENTAL TIME OFF, c'est pas la meme)
+- Jours fériés légaux (ex : 1er novembre, Noël).
+- Absences justifiées (ex : mariage, décès d’un proche, selon les conventions).
+- Unpredictable days (often limited to 10 days)
+  [[project:enterprise/l10n_be_hr_payroll/models/hr_payslip.py::480][go see this to see how it's handled]]
+  
+Prested:
+- Normal work presence
+** Questions pour Partena
+- mes criteres pour assimilated sont corrects?
+- "Le résultat du calcul par mois ne peut en aucun cas être inférieur au nombre de mois calendrier complets qui ont été effectivement prestés ou assimilés" > Je comprends pas. Donc le montant du 13ieme mois peux pas etre inferieur au nombre de mois? Genre pas en dessous de 12 pour une annee???
+- Pour la formulde de proratisation des travailleurs temporaires, c'est incomprehensible:
+  /Nombre total d'heures prestées durant l'année = Nombre de jours = X de la P.F.A.maximum/ ==> c'est que des equal operators et un x qui est les 12iemes... J'ai ecrit ce que j'ai estime dans mes notes.
+- Par "travailleur temporaire", j'imagine que c'est CDD?
+- Vu que le mois de decembre de l'annee d'avant est compte pour les annes d'experience et les tranches de 1/12 de PFA, on pourrait atteindre 13/12 de PFA... J'imagine que c'est max 12/12 mais donc si je fais decembre 2025 -> novembre 2026 j'ai droit a 12 mois ??? Bizarre.
+- Il est marque que les personnes virees qui vont en prepension on droit a leur PFA, sans mension des deux mois d'anciennete. Donc ils ont toujours droit a leur PFA?
+- C quoi la difference entre etre licencie pour motif grave dans le chef de l'employeur vs just etre licencie pour motif grave? (ptet ask AI jsp)
+  
+ #+begin_quote
+Les travailleurs liés par un contrat de travail à durée déterminée ou pour un travail nettement défini,
+conservent le droit à une prime de fin d’année quand le contrat prend fin au terme prévu et pour autant que les
+conditions prévues par la CCT sont remplies.
+ #+end_quote 
+ - Donc les gens en CDD n'ont jamais droit a de PFA si il arretent de travailler plus tot? J'ai pas ecrit ca dans mes notes.
+   
+#+begin_quote
+à une seule période de maladie ininterrompue d'au moins 6 mois. Cette période ininterrompue de 6 mois
+peut être réalisée à cheval sur deux années calendrier sauf si l’incapacité de travail dans une des deux années
+calendrier dépasse les six mois. En aucun cas, l’assimilation ne peut dépasser 6 mois. L 'assimilation est limitée à
+une période de 6 mois maximum et la prime de fin d'année due pour cette période correspond à 50 % du montant
+qui aurait dû être payé si le travailleur avait travaillé. Pour toute période de plus d’un an d’incapacité de travail
+ininterrompue, l’assimilation de 6 mois ne peut être appliquée qu’une seule fois.
+#+end_quote 
+- Faut demander des clarifications par rapport a mes notes prcq c'est bizarre.
+** talk avec arhur
+fiche de sortie vire ou pas = termination payslip (termination fees?)
+*** Les fields de date de contrats / version sont:
+- contract_date_start
+- date_version
+- date_start = min(contract_date_start, date_version)
+- date_end = truc bizarre c'est contract_date_end date_version de version suivante
+[[project:community/addons/hr/models/hr_version.py::565][compute de tous ces trucs]]
+
+** Talk avec david
+*** DONE Mettre 12% en rule parameter
+*** DONE A cet effet, le Fonds social est alimenté mensuellement par une cotisation patronale équivalant à 12 % du total de la masse salariale brute soumise à l'ONSS du mois précédent (à 108 % pour les ouvriers).
+*** CANCEL Les dispositions suivants s’appliquent aux employeurs et aux travailleurs des entreprises ressortissant à la CP de l’industrie hôtelière, à l’exception des étudiants qui sont uniquement soumis à la cotisation de solidarité.
+*** DONE Cottisation speciale a la securite sociale machin en gros le calcul de cette cottisation se fait sur un montant, ben ce montant doit se faire plus gros (avec la valeur de la PFA rajoutee)
+*** DONE read beginning of sectorial documentation to see more details
+** DONE voir email pour calcul des sick leaves
++ see with _get_expected_attendances() pour tes sick leave de six mois et ptet calendar limited leaves
++ _attendance_intervals_batch() donne aussi hors contrat donc la tu peux utiliser pour calculer les heures apres retirement
+** DONE BIG REVIEW
+*** [X] rebase ton truc attention a la pr de romain
+*** [X] Afficher 0 et pas rien pour la rule des 12% pour le tout premier mois
+*** [X] pour les 12% on se base sur le mois actuel et pas le mois precedent
+*** [X] renommer la regle des 12% prcq la c'est special social cotisation (dans l'id) et c'est fauuuuxxxxxx
+*** [X] osef de mettre les 12% dans la note de bas de page ("is informative")
+*** [X] Pour la spec rajoutee avec "accounting tab", c'est le "credit/debit account"
+*** [X] C'est deux comptes credit/debit differents pour les employes/ouvriers
+Provision Prime de fin d'année HORECA pour nom et basta
+*** [X] [[https://www.odoo.com/odoo/project/1251/tasks/5477296/1251/project.task/project.task/6159782][Ecrire tous les trucs que j'ai pas faits/que j'ai pas pu faire dans une tache pour que les POs puissent en faire une et garder trace de ce qu'il faut faire]]
+*** [X] Changer la fonction de seniority genre pour les version dates qui font un gap hardcode de 4 jours prcq C de la merde et C pas bon pour les flexi jobs qui ont un jour d'interruption de contrat (le < 4 va penser que c'est consecutif)
+*** [X] Trucs en plus dans la [[https://www.odoo.com/odoo/project/1251/tasks/5477296][spec]]
+** DONE Github Review 1
+*** DONE [[https://github.com/odoo/enterprise/pull/110863#discussion_r3148184570][ask partena about this six months thingy]]
+** DONE mail conversation with partena
+Sabrina:
+#+begin_quote
+Hello Fabien,
+
+
+
+Voici les infos que je trouve dans la note :
+
+
+
+    Pour les travailleurs sortis en cours d’année, les fichiers sont également envoyés. Le job tourne chaque jeudi soir à partir du mois de février ;
+    Le Fonds garde un historique par travailleur des déclarations qu’ils ont déjà reçues de notre part et qu’ils ont déjà traitées.
+
+
+
+Donc si on a déjà calculé une PFA suite à un 1er contrat et que le travailleur revient, on doit calculer la PFA de décembre uniquement sur le 2ème contrat.
+
+Au niveau de l’envoi, dès qu’il y a eu un calcul en paie, il est envoyé au Fonds.
+
+Donc dans le cas du travailleur qui a eu 2 occupations avec calcul de la PFA, il y aura 2 envois, le 1er au moment de la sortie du travailleur et le 2ème en décembre.
+
+
+
+Bien à toi,
+#+end_quote
+Ma question:
+#+begin_quote
+Salut Cédric,
+
+Oui, je comprends bien, mais si la personne prend des jours de maladie lors du premier contrat (e.g. : 7 jours), est-ce que je dois les prendre en compte lors du calcul du deuxième mois (donc il n'aura plus de jours de maladie assimilables), ou pas (le compteur se remet à zéro, et il peut assimiler à nouveau 7 jours de maladie) ?
+
+La même question s'applique pour les congés maternités, force majeure, etc.
+
+Bien à toi
+#+end_quote
+Réponse de Fabien : Non le compeur ne se remet pas à zéro
+** DONE Mail with partena 2
+- En gros pour la partie des six mois assimilables, c'est pas une seule période d'incapacité par an, genre si la période a commencé l'année d'avant, elle peut être assimilée l'année d'après + une autre période ! Genre en fait c'est période de + de six mois qui est à cheval + max une période qui commence pendant l'année actuelle.
+- Pour ce qu'ils considèrent comme période de six mois, c'est six mois calendriers (six mois naturels quoi, 1 janvier -> 30 juin). A voir si il faut changer ça pour d'autres endroits
+** DONE still fixing [[project:enterprise/l10n_be_hr_payroll/tests/test_cp302_thirteen_month.py::1391][test_mixed_leaves_part_time()]]
+** DONE Make all the assimilation limits (and other things) as rule parameters so that it can be modified by parterna if they want it to
+*** DONE You forgot to do it for the stuff inside =_cp302_get_assimilable_hours_after_contract=
+** OKAY Partial 66% incapacity
+[[https://www.odoo.com/odoo/project/1251/tasks/6159782][Has been put in this task]]
+[[https://github.com/odoo/enterprise/pull/110863#discussion_r3356285756][See this gh comment]]
+Tu peux le faire en fait. Genre sur le calendar du mec, tu peux expend ses work lines pour y mettre un type. (e.g.: Medical assistance - MEDIC01)
+Genre ce work entry type c'est quand le mec travaille pas a cause de son partial incapacity. Si il a plus de 66% de ca dans la semaine ou tu trouves une partial incapacity, alors il fit la condition.
+[[https://discord.com/channels/@me/1509872578787938324/1509899617133924503][Voir message discord avec jeher]]
+*** NOTE
+C'est seulement bon si l'incapacite a ete accordee par le medecin conseil. Si c'est le medecin traitant ca va pas.
+*** CANCEL Efface le truc des taches de choses pas faites once you're done with it
+**
+** DONE finish fixing review
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5502544][[hr_gantt] Remove repetitions for gantt group by employees]] :urgent:difficult:
+#+begin_src bash :results silent
+../o --checkout-community master-hr_gantt-remove_group_by_employee_repetitions-mlef \
+     --checkout-enterprise master-hr_gantt-remove_group_by_employee_repetitions-mlef >&2
+#+end_src
+#+begin_src bash :results silent
+../o --checkout-community saas-19.3-hr_gantt-user_domain_inconsistencies-mlef \
+     --checkout-enterprise saas-19.3-hr_gantt-user_domain_inconsistencies-mlef >&2
+#+end_src
+#+begin_src bash :results silent
+../o --checkout-community saas-19.2-hr_gantt-user_domain_inconsistencies-mlef \
+     --checkout-enterprise saas-19.2-hr_gantt-user_domain_inconsistencies-mlef >&2
+#+end_src
+
+This only only applies the "My Team" filter fix, to be combined with 19.3's forward port
+#+begin_src bash :results silent
+../o --checkout-community saas-19.4-hr_attendance_gantt-my_team_filter_everywhere-mlef \
+     --checkout-enterprise saas-19.4-hr_attendance_gantt-my_team_filter_everywhere-mlef >&2
+#+end_src
+
+This *upgrade PR* is to force the update of the security rules
+#+begin_src bash :results silent
+../o --checkout-upgrade master-hr-remove_parent_id_ir_access_on_employee-mlef >&2
+#+end_src
+
+[[project:enterprise/hr_holidays_gantt/report/hr_leave_report_calendar.py::50][Where moaln did the better version]]
+** DONE [[https://runbot.odoo.com/runbot/bundle/saas-194-saas-193-hr-gantt-user-domain-inconsistencies-mlef-547475-fw-500225][forward port to 19.4]]
+** DONE voir avec xavier (c'est lui qui a fait le test qui crashe) si on retirerait pas son test et donc continuer avec ma solution des domains
+** DONE Voir runbot de [[https://github.com/odoo/odoo/pull/280050?email_source=notifications&email_token=APLFGYQWAE5LZHLAPYQBOTL5JSBARA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKMRWHA2TKNBYGY4KM4TFMFZW63VHNVSW45DJN5XKKZLWMVXHJLDGN5XXIZLSL5RWY2LDNM#issuecomment-5268554868][PR de 19.2]]
+** DONE [[project:enterprise/hr_gantt/static/tests/hr_gantt.test.js::95][tests fail]] after adding the [[project:enterprise/hr_gantt/static/src/hr_gantt_model.js::21][forced company_id domain]] in _getDomain()
+** DONE recheck les runbots si y a pas d'erreur surtout pour la pr de 19.4 only la, j'ai juste rebase et j'ai surement fait des trucs very haram, recheck le code aussi lol
+** Info for base versions
+- [[project:enterprise/hr_attendance_gantt/models/hr_attendance.py::93][_get_gantt_data_group_by_employee]] added in attendances in *19.2*
+- [[project:enterprise/hr_holidays_gantt/report/hr_leave_report_calendar.py::50][_get_gantt_data_groupby_employee]] added in report_calendar in *19.2*
+- [[project:enterprise/hr_holidays_gantt/models/hr_leave.py::419][_get_gantt_data_group_by_employee]] added in hr_leave in *19.3*
+- [[project:enterprise/hr_payroll/models/hr_leave.py::103][overridden _get_gantt_data_group_by_employee]] added in hr_leave in *19.3*
+** DONE apres que runbot passe faut retester dans l'UI sur chaque version
+** DONE J'ai rajouté des sudo() en 19.2 et je pense qu'on peut les retirer
+** DONE utiliser l'access domain la aussi dans stable (normalement fait mais a revoir)
+** DONE fix typo of test_get_gantt_data_unavalabilities also in stable + changements dans les tests (normalement fait mais a revoir)
+** DONE update les git commits
+** DONE [[https://discord.com/channels/@me/1438919574644064366/1529863926576189460][Retirer exception bizarre hardcodee]]
+** Fix le souci de domaines rajoutes
+=this.searchParams.domain= domain defini par l'user
+=this.searchParams.globalDomain= c'est domain de base (qui est cache et defini dans l'xml)
+(e.g.: [[project:community/addons/hr_holidays/report/hr_leave_report_calendar.xml::120][celui qui nous posait des soucis]])
+
+Donc en gros tu peux trouver un moyen de retirer le global domain du domain et
+ptet faire comme l'autre get_gantt_data avec la condition sur le user domain seulement.
+
+Les deux time off gantt views utilisent le meme [[project:enterprise/hr_holidays_gantt/static/src/views/gantt/hr_holidays_gantt_model.js::95][HrHolidaysGanttModel]], mais tu dois faire ca pour [[project:enterprise/hr_attendance_gantt/static/src/attendance_gantt/attendance_gantt_model.js::6][AttendanceGanttModel]] aussi.
+
+Donc matthias propose de faire un [[project:enterprise/hr_gantt/static/src/hr_gantt_model.js::1][HrGanttModel]] qui fait juste cette partie de split les
+domains et les autres trucs pour get_gantt_data et de faire en sorte que les deux gantt
+models heritent de ce model pour ne pas avoir a faire du code duplication
+** DONE j'ai remove le active_domain dans le =_fetchData()= des deux models enfants, donc faut tester pour voir si ca change vraiment rien
+** DONE Oups j'ai fait deux commits faut squash
+** DONE changer git commit msg dans les pr (G changé dans git)
+- j'ai ajouté des trucs pour pas avoir les filtres de contexte pour les gantt views, genre avec =_getGroupedBy()= et =searchMenuTypes=
+- Mtn c'est juste que avec les employees
+** DONE revoir [[project:enterprise/hr_gantt/static/tests/hr_gantt.test.js::144][hoot test]] (j'ai mis un TODO),
+*** [X] Faire que ca teste aussi pour le args.domain (ou kwargs.domain je sais plus)
+*** [X] et ptet changer la test string
+** DONE il faudra appliquer un max sur les base branches
+** DONE recheck le code + tests sur runbot une fois que c'est passé
+** DONE "My team" filter being applied on all time off views
+- le probleme est la quand [[project:community/addons/hr_holidays/static/src/views/calendar/time_off_search_model.js::13][quand cette condition est false]] (moved to [[project:enterprise/hr_holidays_gantt/static/src/views/gantt/hr_holidays_report_search_model.js::12][this file]])
+- Faut changer ca et le faire que pour les [[project:enterprise/hr_holidays_gantt/views/hr_holidays_gantt_view.xml::136][time off overview gantt views]]
+** DONE Upgrade fails when trying to update csv fields
+* CANCEL [[https://www.odoo.com/odoo/project.task/5500347][[Time Off] Gant overview see all employees]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5477588][[Time Off, Planning] Gantt Domain Employee Without Records]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_holidays-gantt_domain_employee_without_records-mlef >&2
+#+end_src 
+I won't do the planning gantt view as it is out of our scope and already tweaked.
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5418875][[project] replace _search_on_comodel]]
+#+begin_src bash :results silent
+../o --checkout-community master-project-replace_comodel_function-mlef \
+     --checkout-enterprise master-project-replace_comodel_function-mlef >&2
+#+end_src 
+** DONE rebase this DO THAT FIRST
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5379826][[hr] Generic domain translation]]
+#+begin_src bash :results silent
+../o --checkout-community master-hr-domain_operation_tools-moaln-mlef \
+     --checkout-enterprise master-hr-domain_operation_tools-moaln-mlef >&2
+    #+end_src 
+** DONE prevenir reviewer qu'il y a enterprise branch aussi
+* CANCEL [[https://www.odoo.com/odoo/project/1251/tasks/5148888][[Work entries] Optimization/refactor of gantt view]] :difficult:
+#+begin_src bash :results silent
+../o --checkout-community master-work_entry_gantt_optimization-mlef \
+     --checkout-enterprise master-work_entry_gantt_optimization-mlef >&2
+#+end_src
+#+begin_src bash :results silent
+./o -m hr_work_entry
+#+end_src
+#+begin_src python
+from datetime import date
+contract_date_start = date(2024, 10, 1)
+for i in range(100):
+    e = self.env['hr.employee'].create({
+        'name': f'Beep Boop {i}',
+    })
+    e.current_version_id.contract_date_start = contract_date_start
+    print(i)
+print('committing...')
+self.env.cr.commit()
+print('Done')
+#+end_src
+- [[project:enterprise/hr_work_entry_enterprise/models/hr_work_entry.py::40][get_gantt_data is called one time too much]]
+    employees_in_contract_ids is empty so you don't see the bug (but it's still very bad)
+- [[project:enterprise/hr_work_entry_enterprise/views/hr_work_entry_views.xml::43][where you can add groups_limit="10"]]
+
+** DONE refaire git commit message
+** DONE regarder si ca fonctionne dans l'ui
+
+** Optimize fetch of data
+faut optimiser [[project:community/addons/hr_work_entry/wizard/hr_work_entry_regeneration_wizard.py::97][regenerate_work_entries]] et voir aussi ou on fait le call via le wizard dans le backend
+[[project:community/addons/hr_work_entry/models/hr_version.py::659][Ou wizard est cree pour regenerate work entries]]
+- Faut pas qu'il aie a faire ca. Just passer des params devrait etre bon.
+- regenerate_work_entries devrait etre dans hr_work_entry.py et pas dans le wizard. Prcq la il fait genre deux fonctions differentes aves un if/else et c'est horrible.
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5350522][[l10n_be_hr_payroll] hide_in_offer used in wrong module]]
+#+begin_src bash :results silent
+../o --checkout-community saas-18.4 \
+     --checkout-enterprise saas-18.4-l10n_be_hr_payroll-hide_in_offer_wrong_module-mlef >&2
+#+end_src
+Bug was created at: https://runbot.odoo.com/odoo/runbot.build.error/233591
+
+* DONE [hr] test_version_cron_update_no_fields runbot build error
+** DONE [[https://www.odoo.com/odoo/project/1251/tasks/5254322][[hr] test_version_cron_update_no_fields runbot build error]]
+#+begin_src bash :results silent
+../o --checkout-community saas-18.4-hr-fix_runbot_employee_build_error-mlef \
+     --checkout-enterprise saas-18.4 >&2
+#+end_src
+** DONE Again new error: https://runbot.odoo.com/odoo/runbot.build.error/233591
+* PROJ [[https://www.odoo.com/odoo/project/1251/tasks/5248917][l10n_py_hr_payroll]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-l10n_py_hr_payroll-zirah-mlef \
+     --checkout-upgrade master >&2
+#+end_src
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5207567][[Payroll] Offers problem with Marc Demo + can't change contract templates?]]
+#+begin_src bash :results silent
+../o -c 19.0-payroll-fix_offer_form_view-mlef
+#+end_src
+#+begin_src bash :results silent
+./o -m hr_contract_salary_payroll
+#+end_src
+[[project:community/addons/hr/models/hr_version.py::266][where date error is thrown]]
+** DONE ask arpi because he made the function
+Le truc ci-dessous devrait fonctionner pour que la version devienne un CDD finit au lieu d'un CDI en cours.
+[[project:enterprise/hr_contract_salary_payroll/models/hr_contract_salary_offer.py::91][enterprise/hr_contract_salary_payroll/models/hr_contract_salary_offer.py::91]]
+Mais c'est pas le cas?
+Aussi, pour faire l'estimation des payslips, ils font un truc bizarre ou ils font un savepoint de DB avant de faire tout ces trucs de CDD/CDI sur les versions, pour apres rollback
+** Spec pas tres correcte
+Voir message david dans discord (a ete corrigee)
+** Rollback issues big refacto
+[[project:enterprise/hr_contract_salary_payroll/models/hr_contract_salary_offer.py::73][This is where overridden _get_version() is]]
+[[project:enterprise/hr_contract_salary_payroll/models/hr_contract_salary_offer.py::130][This is where all the state / rollback happens]]
+- Just try to make it work without it. Note that payslips are generated at some point.
+    Maybe use new? *Does new() not propagate for models created indirectly? idk*
+- The bug is there for unsaved stuff because the db rollback does not reset unsaved records (duh) 😭 
+** Bisect
+Faut faire:
+- Clicker sur "offers"
+- Changer de contract template
+- Reload
+- Aller back sur troy cruz
+- Effacer offre
+- Rappuyer sur smart button
+- Changer de contract template (le bug arrive la)
+  
+J'ai stop a master~2480. Meme bug que sur 19.0 la
+
+19.0 and master common ancester: 101027acc286596c956839deccab6a1b26e33e9d
+
+** Tour test
+=-m hr_contract_salary_payroll,l10n_us_hr_payroll=
+- It does not work, but when I execute it manually from the console it does...
+  Maybe the backend / fronted react differently when doing a real tour test
+** Cron that causes the issue in 19.0
+[[project:community/addons/hr_work_entry/models/hr_version.py::664][ir_cron_generate_missing_work_entries]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5162567][[Payroll] Work Entry Types screen]]
+#+begin_src bash :results silent
+../o -c master-payroll-change_work_entry_types_views-mlef \
+    --checkout-upgrade master-payroll-change_work_entry_types_views-mlef >&2
+#+end_src
+
+=-m hr_work_entry,hr_payroll=
+=-m hr_work_entry,hr_payroll,l10n_be_hr_payroll=
+=-m hr_work_entry,hr_payroll,l10n_be_hr_payroll,l10n_be_hr_payroll_group_s,l10n_be_hr_payroll_partena,l10n_be_hr_payroll_ucm,l10n_be_hr_payroll_sd_worx --template work_entry_be_all=
+=-m hr_work_entry,hr_payroll,l10n_it_hr_payroll,l10n_it_hr_payroll_group_s,l10n_it_hr_payroll_partena,l10n_it_hr_payroll_ucm,l10n_it_hr_payroll_sd_worx --template work_entry_it_all=
+
+Upgrade test:
+=./o --template hr_work_entry -m all -u=
+
+[[project:community/addons/hr_work_entry/views/hr_work_entry_views.xml::244][base Work Entry Type form view]]
+[[project:enterprise/l10n_be_hr_payroll/views/hr_work_entry_views.xml::1][l10n_be work entry ptype form view main override]]
+[[project:enterprise/l10n_be_hr_payroll_sd_worx/views/hr_work_entry_type_views.xml::1][l10n_be work entry type form view SD Worx override]]
+** DONE [[https://runbot.odoo.com/odoo/runbot.build.error/234174][Runbot build error]]
+** Spec
+*** [X] [[https://link.excalidraw.com/l/65VNwvy7c4X/4LJSOZo8W3D][Change UX]]
+**** [X] Form view
+I did not do other locales
+I did everything except *Unpaid in Joint Committee*
+Which is a new field with new logic. David proposed to make it in another task.
+**** [X] List view
+**** [X] Filters
+*** [X] Set tooltips
+**** [X] Payroll Code : "The code is used as a reference in salary rules. Careful, changing an existing code can lead to unwanted behaviors."
+**** [X] Duration Rounding (old Rounding field) : "In the Payslip Worked Days, duration can be rounded if needed".
+**** [X] Rounding Method : "According to the Duration Rounding, the duration will be rounded to closest, top, or bottom value".
+**** [X] Unpaid in Structures : "If a Structure is selected, the work entry of this type will bot be valuated in the computation."
+**** CANCEL Unpaid in Joint Committee : "If a Joint Committee is selected, the work entry of this type will not be valuated in the computation. This selection works in addition to the Unpaid in Structures, conditions are cumulative."
+**** [X] Paid Time Off Eligibility (old Keep Time Off Right) : "The work entry type will be taken into account for the computation of the annual time off allocation"
+**** [X] Time Credit : "Time Credit are specific work entry types used in the computation of the working rate in the working schedule. A Time Credit work entry type is considered as work."
+**** [X] SDWorx : "Code must be 4 characters long."
+**** [X] Meal Voucher + Representation Fees + Private Car Reimbursement : "The work entry type will make the day eligible to the related Benefit and increase the amount of days on the month."
+
+*** [X] Remove "Unforeseen Absence", check the code (gmf thinks it's never used)
+** DONE [[project:enterprise/hr_work_entry_holidays_enterprise/views/hr_work_entry_views.xml::50][This crashes when installing with hr_payroll]]
+It's because I removed the =time_off= group in the [[project:community/addons/hr_work_entry/views/hr_work_entry_views.xml::280][type view xml]]
+** DONE Make migrations for modified fields
+*** [X] is_unforeseen has been deleted
+** CANCEL Joint committee now exists. Add it.
+** DONE maybe keep "Code" after like "SDWorx Code" in .py file and just remove it in form view.
+** DONE convert is_work (old bool) to work_type (Selection) in a migration
+[[project:community/addons/hr_work_entry/models/hr_work_entry_type.py::28][Where is_work has been changed to work_type]]
+
+[[project:upgrade/migrations/hr_work_entry/tests/test_work_type_reflects_is_work_19_1.py::6][File that tests it]]
+** DONE stuff like sd_worx in list views is empty if belgian company not clicked
+Faut les cacher si belgique pas cochee
+Dans form view, faut les afficher que quand BE ou rien de selectionne
+*** DONE column_invisible does not work with fields. You will have to override the list view component and do a jsclass to override its behavior with JS
+** CANCEL boolean_string does not support translations since it passes its text via "options"
+** DONE change commit messages in all three branches + PR
+** DONE remove is_work and replace is_leave by required selection named "category" => ["Working Time", "Absence"] (is_leave is used A LOT)
+BUT before that, contact yannick, after Mathias gives you [[https://www.odoo.com/odoo/project/1251/tasks/4199423][link of task where he advocates for that weird is_leave/is_work mirror]]
+*** DONE yannick is currently in sick leave
+
+*** DONE make migration to reflect previous is_leave (pas is_work) + test
+** DONE Message envoyé dans discord framework js
+[[project:enterprise/l10n_be_hr_payroll_partena/views/hr_work_entry_type_views.xml::20][Exemple pris]]
+** DONE I rebased and I have some issues (+check UI again)
+[[project:enterprise/test_l10n_be_hr_payroll_account/tests/test_13th_month.py::95][Annoying failing test]]
+*** [[project:enterprise/l10n_be_hr_payroll/models/hr_payslip.py::490][function causing issues]]
+mlef:
+ipdb> fixed_salary
+2500.0
+ipdb> avg_variable_revenues
+0
+master:
+ipdb> fixed_salary
+2291.6666666666665
+ipdb> avg_variable_revenues
+0
+*** DONE try to redo my technique of comparing the variables before and after my changes
+
+mlef:
+ipdb> self.payslip._get_paid_amount()
+2500.0
+ipdb> version.wage
+2500.0
+
+master:
+ipdb> self.payslip._get_paid_amount()
+2291.6666666666665
+ipdb> version.wage
+2500.0
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5156978][[Payroll] Reports clean up]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-payroll-reports_clean_up-mlef \
+     --checkout-upgrade master-payroll-reports_clean_up-mlef >&2
+#+end_src
+** [X] Remove work entries analysis & move Headcount https://tinyurl.com/22mgvmqx
+** [X] Move Paid Time Off Allocation to Time Off https://tinyurl.com/238nmtbn & https://tinyurl.com/2co433x9
+** [X] L10N_BE : Removal "Meal Voucher"
+** [X] Payroll : Move "time off" menu item https://tinyurl.com/28mjrxlm
+** [X] L10N_BE : Remove "Group Insurance Export" https://tinyurl.com/2y3zy2eg
+
+
+=-m l10n_be_hr_payroll=
+Retire ton module prcq be_hr_payroll depend deja de hr_holidays donc tu peux override direct dans be_hr_payroll
+** DONE Runbot tests fails
+=-m l10n_ch_hr_payroll,account -t .test_01_account_tax_groups_tour=
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5156702][[mrp_workorder] Fix permission denied on Add Operator]]
+** DONE prevenir mec de Github
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/4762235][[Attendance] Load the Overview Page Faster]]
+#+begin_src bash :results silent
+../o -c master-make_overview_page_faster-mlef >&2
+#+end_src
+*Don't forget that it's a two branch task*
+template name: =hr_attendance_1000=
+#+begin_src python
+for i in range(1000):
+    self.env['hr.employee'].create({
+        'name': f'Beep Boop {i}'
+    })
+    print(i)
+print('committing...')
+self.env.cr.commit()
+print('Done')
+#+end_src
+when limit > total number of employees, then it does not display only 5 of them
+[[project:community/addons/web/models/models.py::844][community/addons/web/models/models.py::844]] <- is where expand_groups is completely ditched instead of partially used
+[[project:enterprise/hr_attendance_gantt/views/hr_attendance_gantt.xml::71][Where I would put groups_limit="20"]]
+** formatted_read_group_behavior test
+#+begin_src python
+test1 = self.with_context(read_group_expand=True).formatted_read_group(
+    domain=['|', '&', '&', ('check_in', '<', '2025-10-03 22:00:00'), '|', '&', ('check_in', '<', '2025-10-03 12:02:59'), ('check_out', '=', False), ('check_out', '>', '2025-10-02 22:00:00'), ('employee_id.active', '=', True), '&', ('check_out', '<', '2025-10-02 22:00:00'), ('check_in', '>', datetime.datetime(2025, 8, 3, 22, 0))],
+    groupby=('employee_id',),
+    aggregates=('id:array_agg',),
+    having=tuple(),
+    offset=0,
+    limit=20, # below 1021, will only return 5 employees
+    order="employee_id",
+)
+test2 = self.with_context(read_group_expand=True).formatted_read_group(
+    domain=['|', '&', '&', ('check_in', '<', '2025-10-03 22:00:00'), '|', '&', ('check_in', '<', '2025-10-03 12:02:59'), ('check_out', '=', False), ('check_out', '>', '2025-10-02 22:00:00'), ('employee_id.active', '=', True), '&', ('check_out', '<', '2025-10-02 22:00:00'), ('check_in', '>', datetime.datetime(2025, 8, 3, 22, 0))],
+    groupby=('employee_id',),
+    aggregates=('id:array_agg',),
+    having=tuple(),
+    offset=0,
+    limit=2000, # above 1021, will return all of them
+    order="employee_id",
+)
+test3 = self.with_context(read_group_expand=True).formatted_read_group(
+    domain=['|', '&', '&', ('check_in', '<', '2025-10-03 22:00:00'), '|', '&', ('check_in', '<', '2025-10-03 12:02:59'), ('check_out', '=', False), ('check_out', '>', '2025-10-02 22:00:00'), ('employee_id.active', '=', True), '&', ('check_out', '<', '2025-10-02 22:00:00'), ('check_in', '>', datetime.datetime(2025, 8, 3, 22, 0))],
+    groupby=('employee_id',),
+    aggregates=('id:array_agg',),
+    having=tuple(),
+    offset=0,
+    limit=None, # return all of them
+    order="employee_id",
+)
+#+end_src
+** Talk with Yurgen
+C'est [[project:community/addons/hr_attendance/models/hr_attendance.py::557][read_group_employee_id]] qui hacke read_group quand on groupe sur =employee_id=. Il devrait retourner tous mes employees (qui vont etre filtres par la pagination apres). Mais _il ne le fait pas_. Change ca.
+** SQL query that only gets 5 groups
+#+begin_src sql
+SELECT
+  "hr_attendance"."employee_id",
+  ARRAY_AGG(
+    "hr_attendance"."id"
+    ORDER BY
+      "hr_attendance"."id"
+  )
+FROM
+  "hr_attendance"
+  LEFT JOIN "hr_employee" AS "hr_attendance__employee_id" ON (
+    "hr_attendance"."employee_id" = "hr_attendance__employee_id"."id"
+  )
+WHERE
+  "hr_attendance__employee_id"."company_id" IN (1)
+GROUP BY
+  "hr_attendance"."employee_id",
+  "hr_attendance__employee_id"."name"
+ORDER BY
+  "hr_attendance__employee_id"."name"
+LIMIT
+  20
+#+end_src
+** Reason for filtering myself
+Everything is already fetched inf read_group_employee_id, so I can just fetch everything and filter myself.
+*** What I could do
+- Fetch the employees myself with filter
+- Get Ids of filtered employees
+- Use super().get_gantt_data() with a domain being the ids only
+- *NOTE:* tu dois afficher tous les employees de l'entreprise dont tu es manager, ou juste tous les employees de l'entreprise si tu es admin
+- *NOTE:* affiche tous ces employees sans condition si user_domain est TRUE, vu que de base tout le monde passe a ce moment-la donc osef des domains pour ca
+- Si user_domain est pas TRUE alors tu dois afficher que les employees avec des attendances qui matchent les domains
+** DONE tests don't work...
+** DONE [[project:community/addons/hr_attendance/tests/test_hr_attendance_process.py::78][This test fails]]
+** DONE Mathias review on both branches
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5082687][[Employee] Database without recruitment]]
+#+begin_src bash :results silent
+../o --checkout-community master-no_recruitment_employee_refactor-mlef \
+     --checkout-enterprise master-no_recruitment_employee_refactor-mlef \
+     --checkout-upgrade master-no_recruitment_employee_refactor-mlef >&2
+#+end_src
+#+begin_src bash :results silent
+./o -m hr_recruitment
+#+end_src
+Make job_title accessible in public employee so that you can put it in group_job
+[[project:community/addons/hr/views/hr_employee_public_views.xml::28][public employee group_job]]
+[[project:community/addons/hr/views/hr_employee_views.xml::72][private employee group_job]]
+** DONE G PAS FINI
+*** DONE pas teste du tout
+*** DONE J'ai pas fait pour appraisal (juste ajouter le groupe ?)
+*** DONE a la fin, verifier si j'ai pas fait de la merde (j'ai vite fait change les fields dans les employee views sans trop faire attentions si j'ai bien garde les attributes corrects)
+*** DONE Split en deux commits (un autre pour quand tu rename le activities_view la)
+** [X] Is it really a good task?
+Like, =job_id= is still used in hr_appraisal, so like what do we do if we have appraisal, but no recruitment installed?
+There will now be no way to touch =job_id=? seems weird...
+*** Changes:
+You now also need to put back =job_id= (Job Position) when appraisal is installed. To maybe not repeat the same thing twice with overridings, try do make the job_id field visible only when they are installed by using groups that you assign to users. Go check =implied_by_ids= a faire sur =base.group_user=
+** DONE check commit code again
+** DONE check manually the stuff
+** DONE change commit message in GH
+** DONE juste hr installe, marc demo, peut pas filtrer par job pas propose qd on ecrit dans la prompt (normal?)
+** DONE [[project:community/addons/hr_recruitment/views/hr_employee_views.xml::14][ptet pas to replace mais genre after]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5103739][[Employee] Version method overwrite fields]]
+#+begin_src bash :results silent
+../o --checkout-community saas-18.4-overridden_cron_work_phone-mlef \
+     --checkout-enterprise saas-18.4 >&2
+#+end_src
+[[https://www.odoo.com/odoo/project.task/5079964][Autre lien de tache related]]
+Y a deja eu une tache qui a fix le probleme en 18.3 que quand on changeait le num de l'entreprise, celui de l'employe etait change...
+Ca fonctionne mais en 18.4, [[https://drive.google.com/file/d/1hufZwcVHU0nWbCTP7eSEY6KL0irC3qIm/view][le num de tel change encore quand on fait une operation avec une server action (update current version)]]
+[[project:community/addons/hr/models/hr_employee.py::376][Where version is updated]]
+[[project:community/addons/hr/models/hr_employee.py::587][Where phone is overridden]]
+** Computes quand version change
+- [[project:community/addons/hr/models/hr_employee.py::585][community/addons/hr/models/hr_employee.py::585]] phones
+- [[project:community/addons/hr/models/hr_employee.py::698][community/addons/hr/models/hr_employee.py::698]] YES (all the image ones)
+  But seems like the compute function has a condition [[project:community/addons/hr/models/hr_employee.py::718][like I did]]
+- [[project:community/addons/hr/models/hr_employee.py::745][community/addons/hr/models/hr_employee.py::745]] YES but might change nothing (always same value)
+** DONE merge conflict
+#+begin_src bash :results silent
+../o --checkout-community 19.0-saas-18.4-overridden_cron_work_phone-mlef-466288-fw \
+     --checkout-enterprise 19.0 >&2
+#+end_src
+[[https://runbot.odoo.com/runbot/bundle/190-saas-184-overridden-cron-work-phone-mlef-466288-fw-409728][Runbot link]]
+*** DONE above runbot broke because of my changes in merge conflict
+I removed a computed property on the mobile phone (oupsies), but idk if my test will work though
+** DONE [[https://runbot.odoo.com/odoo/runbot.build.error/233942][Runbot error]]
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/4762527][[Employee] Prevent Traceback When HR Users Access Shared Employee Links]]
+Branch =18.0-fix_employee_share_permission_link-mlef=
+#+begin_src bash :results silent
+../o --checkout-community 18.0-fix_employee_share_permission_link-mlef \
+     --checkout-enterprise 18.0 >&2
+#+end_src
+#+begin_src bash :results silent
+./o -m hr --template hr
+#+end_src
+uncommenting all =private_car_plate= in [[project:community/addons/hr/views/hr_employee_views.xml::20][This file]] removes the traceback
+In the network console tab, get_views returns public employee profile for private window, and employee for admin window.
+So why still permission error when removing private_car_plate?
+** Talk with Arthur
+~group_hr_manager~ and ~group_hr_user~ are the only groups that can access private employee view
+Try to see in js if user is in those groups before page load, else redirect to public employee view
+Dans js y a doAction() pour faire une action pour ouvrir public employee
+** DONE [[https://github.com/odoo/odoo/pull/228623#issuecomment-3381553847][Aerospacelab Issue]]
+[[project:enterprise/mrp_workorder/views/mrp_workorder_views.xml::459][Changer hr.employee en hr.employee.public]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5106638][[hr_attendance] Extra hours smart button gives stacktrace]]
+- [[project:community/addons/hr_attendance/views/hr_employee_view.xml::131][where check_in defined for list view]]
+#+begin_src bash :results silent
+../o --checkout-community 19.0-fix_extra_hours_stack_trace-mlef \
+     --checkout-enterprise 19.0 >&2
+#+end_src
+#+begin_src bash :results silent
+../o --checkout-community master-fix_extra_hours_stack_trace-mlef \
+     --checkout-enterprise master >&2
+#+end_src
+=-m hr_holidays_attendance=
+check_in seems to be defined in attendances and not allocations...
+** [[project:community/addons/hr_attendance/static/src/views/extra_hours_list_view.js::30][community/addons/hr_attendance/static/src/views/extra_hours_list_view.js::30]]
+shouldDisplay is true when display_extra_hours is true
+check_in is in domain from searchModel
+
+** [[project:community/addons/hr_attendance/models/hr_employee.py::220][Where get_overtime_data() is]]
+** DONE investigate mepe's complaints
+[[project:community/addons/hr_attendance/static/src/views/extra_hours_list_view.js::36][where get_overtime_data is called with wrong domain]]
+** DONE le domain uses =check_in= pour le start et end date. Donc la conversion ne devrait pas fonctionner correctement
+** DONE Error also happens in previous version. So make the change to these too.
+** DONE Move js file and python function to hr_holidays_attendance
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5026228][[hr_holidays] Add back a well-formatted "Extra Hours" section in the Time Off dashboard]]
+Made from [[https://www.odoo.com/odoo/all-tasks/4774528][task 4774528]]
+#+begin_src bash :results silent
+../o --checkout-community master-hr_holidays_attendance-add_well_formatted_extra_hours-mlef \
+     --checkout-enterprise master >&2
+#+end_src
+#+begin_src bash
+./o -m hr_holidays_attendance --template holidays_attendance
+#+end_src
+
+Branch: =master-hr_holidays_attendance-add_well_formatted_extra_hours-mlef=
+
+=-m hr_attendance,hr_holidays,hr_contract=
+
+- Add the employee.total_overtime if > 0 and if overtime is not checked on Hide on Dashboard && Deduct Extra Hours is checked
+  This spec has been changed when talking with bedo
+
+** DONE extra hours does not appear on the dashboard anymore...
+** DONE add tests
+
+** DONE [[https://runbot.odoo.com/runbot/batch/2095917/build/87408979][FIX the Runbot Issues!]]
+=./o -m hr_attendance,hr_holidays,hr_contract -t :TestExpiringLeaves=
+
+** DONE Natalie's code crashes (unable to test via gui)
+[[project:community/addons/hr_holidays_attendance/models/hr_employee.py::17][community/addons/hr_holidays_attendance/models/hr_employee.py::17]]
+** Talk with bedo
+hr_employee
+pour leave types qui demandent pas allocations & qui sont coches sur "deduct extra hours", dans _get_consumed_leaves(), je dois rajouter dans var envoyee sur discord, mais False au lieu de [allocation] (False c'est l'allocation qui n'en es pas une)
+
+=allocations_leaves_consumed[<employee>][<holiday_status>][False]=
+
+Je dois faire le allocations_data.update({}) mais dans false
+
+*Extra stuff to do*
+Time off type > Si coche / decoche requires allocation, alors decoche / coche hide on dashboard
+Idem pour deduct extra hours
+- Do a computed property, stored readonly=false so that it change (and can still be changed by user) the checkbox
+
+
+** Talk with bedo 2
+garder changements ligne 586 dans hr employee:
+#+BEGIN_SRC
+leave_type_data[False]['virtual_leaves_taken'] += allocated_time
+leave_type_data[False]['virtual_remaining_leaves'] -= allocated_time
+if leave.state == 'validate':
+    leave_type_data[False]['remaining_leaves'] -= allocated_time
+    leave_type_data[False]['leaves_taken'] += allocated_time
+#+END_SRC
+Prendre tous les overtime_Ids de l;employee et y prendre leur duration_real
+Et apres dans la get_allocation_data overriden, dans le if (pas le else) je rajoute ca sur max_Leaves, virtual_remaining_leaves and remaining_leaves
+
+
+Et retirer dans la condition le =or not leave_type.requires_allocation=
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/4985543][[L10N_BE_Payroll] Changes since previous version]]
+**master**
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_contract_salary-add_diff_message_on_employee-mlef >&2
+#+end_src
+#+begin_src bash
+./o -m l10n_be_hr_payroll,hr_contract_salary
+#+end_src
+Chatter seems to be mail_message.py
+OR mail_thread.py (hr_version inherits it)
+Adding =tracking=True= in a python field makes the chatter send a message each time it is modified
+
+in 18.3, the summary changes are in [[project:enterprise/hr_contract_salary/controllers/main.py::849]]
+In the same file, the function is used. But I can't find a way to get the same logging as in the picture
+
+The diff message is in send_diff_email:
+[[project:enterprise/hr_contract_salary/controllers/main.py::899]]
+To get it, you have to sign a new _offer_ in the Recruitment app.
+I did it with Billy Kyle
+
+==
+Xavier (xbo) connait les trucs sur les tracking values (groups specifiques + perms, etc.)
+
+WIP on branch *master-hr_contract_salary-add_diff_message_on_employee-mlef*
+
+** talk with xavier (xbo)
+Try to replace [[project:enterprise/hr_contract_salary/controllers/main.py::714]]
+By =employee.create_version()=
+[[project:community/addons/hr/models/hr_employee.py::383]]
+Vals (in theory) are the same as the one passed in old code.
+
+After that, with the small [[https://github.com/odoo/odoo/pull/222744/files#diff-1c37517a76b393d1d30c2b03e96611643a747d12c13b086653989f4068c660b2R447-R450][pr he sent]] tracking values should take care of it. Maybe git pull to get the changes.
+
+After that, delete the old diff message you made
+** [X]
+I thought that users that could not see specific fields would be redirect to hr.employee.public (there is no chatter there).
+How can I have someone that has access to hr.employee and not be allowed to see my chatter message?
+=hr_payroll.group_hr_payroll_user= is the group needed to see the message
+I don't know how to conditionally show that message
+[[https://discord.com/channels/678381219515465750/687339689522364423/1445406698172055622][Discord Question]] [[https://discord.com/channels/678381219515465750/687339689522364423/1445415421909008586][Discord Answer]]
+My hint was to override =mail_message= and do some stuff with [[project:community/addons/mail/models/mail_message.py::180][tracking_values_ids]] but framework tells me it's not going to exist in the future...
+* CANCEL [[[https://www.odoo.com/odoo/project/1251/tasks/5013546][Employee] Migrate all "general" data to demo data]]
+General data: =community/addons/hr/data/hr_data.xml=
+Demo data: =community/addons/hr/data/hr_demo.xml=
+Task is awaiting for some talks. Arthur knows a bit about it. He comes back from holidays on the 13 of aug
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/4784231][[Recruitment] Make the interview links expire when a candidate is refused/archived or has signed]]
+#+begin_src bash :results silent
+../o --checkout-community master-hr-recruitment-survey-expire-mlef \
+     --checkout-enterprise master >&2
+#+end_src
+#+begin_src bash :results silent
+./o -m hr_recruitment_survey --template interviews
+#+end_src
+
+[[https://github.com/odoo/odoo/pull/210980][Community PR]]
+[[https://runbot.odoo.com/runbot/bundle/master-hr-recruitment-survey-expire-ksni-371641][Runbot]]
+[[project:community/addons/hr_recruitment_survey/wizard/hr_recruitment_survey_invite.py::172][where extra repsonse id is created]]
+[[project:community/addons/hr_recruitment_survey/tests/test_recruitment_survey.py::105][test that fails]]
+** [[project:community/addons/hr_recruitment_survey/wizard/hr_recruitment_survey_invite.py::151][TODO a faire]]
+** DONE prevenir gmf de ce que tu as fait via discord
+/Prakash/ has given some info in the discord channel
+** DONE C'est du code d'indien, tu peux tout changer:
+*** [X] Ajoute =cancelled= pour le state du [[project:community/addons/survey/models/survey_user_input.py::32][user input]] (maybe override in hr_recruitment_survey?)
+*** [X] Et tu joues la dessus pour expire la survey.
+[[project:community/addons/survey/controllers/main.py::124][Ou survey redirect avec error]]
+*** [X] Tu peux aussi just delete le [[project:community/addons/survey/wizard/survey_invite.py::190][domain ajoute la]], on sait pas pk il a fait ca
+*** [X] Change les tests aussi c'est de la m
+*** [X] Tu peux changer le commit message aussi il est nul
+*** [X] Ptet tester quand c'est deleted aussi
+** DONE send -> refuse -> restore -> send ne marche plus
+tu peux faire en sorte que ca regenerate un nouveau survey invite a chaque fois et ca ira
+[[project:community/addons/hr_recruitment_survey/wizard/hr_recruitment_survey_invite.py::185][total_answers.applicant_id]] is empty and that's probably why the _send_mail() that follows does not send the email when I force 'new'
+
+** DONE voir message discord et ptet bouger des trucs en parent module
+** DONE pas faire avec state "cancelled" mais plus avec une `deadline` ou juste unlink la survey input pour avoir une 404
+[[https://discord.com/channels/678381219515465750/775727120193814528/1484131051478454283][discord msg]]
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5048292][[Appraisal] Default employee_id on goal creation]]
+#+begin_src bash :results silent
+../o --checkout-community saas-18.2 \
+     --checkout-enterprise saas-18.2-default_employee_id_on_goal_creation-mlef >&2
+#+end_src
+[[https://github.com/odoo/enterprise/pull/93522][pr]]
+=-m hr_appraisal=
+Version *saas-18.2*
+Branch: =saas-18.2-default_employee_id_on_goal_creation-mlef=
+Put on context when clicking on "Goals" from employee the employee id, if directly click on "Goals" then leave the employee field empty.
+[[project:enterprise/hr_appraisal/views/hr_appraisal_views.xml::27][Goals smart button]]
+[[project:enterprise/hr_appraisal/models/hr_appraisal.py::536][Context passed to action]]
+** DONE forward port (wait for [[https://runbot.odoo.com/runbot/bundle/19-0-saas-18-2-default-employee-id-on-goal-creation-mlef-468974-fw-406044][runbot]])
+- #96687 [FIX] hr_appraisal: Goal creation default employee
+#+begin_src bash :results silent
+../o --checkout-community 19.0 \
+     --checkout-enterprise 19.0-saas-18.2-default_employee_id_on_goal_creation-mlef-468974-fw >&2
+#+end_src
+#+begin_src bash
+./o -m hr_appraisal -d -t :TestHrAppraisalGoal
+#+end_src
+* CANCEL [[https://www.odoo.com/odoo/project/1251/tasks/4980966][[l10n_in_Payroll] Fix the basic rule calculation condition in the Python code]]
++18.0+ *master*
+=master-l10n_in_hr_payroll-minimum_wage_check-mlef=
+PR:
+https://github.com/odoo/enterprise/pull/35602
+
+File:
+l10n_in_hr_payroll/data/hr_rule_parameters_data.xml
+
+Hint:
+https://github.com/odoo/enterprise/pull/35602#discussion_r1119774480
+
+Rule (Basic Salary, India: Regular Pay):
+=result = max(payslip._rule_parameter('l10n_in_basic_value'), payslip.paid_amount * payslip._rule_parameter('l10n_in_basic_percent') * payslip._rule_parameter('l10n_in_basic_days'))=
+Since payslip.paid_amout is 0, it thus does =max(700, 0)=
+
+- empecher MONTHLY wage to be under the value
+- et retirer max dans rule
+- wage_hourly = hourly wage
+- wage = monthly wage
+- on master and not 18.0
+
+** [X]
+should I continue with what I was doing? Like the check, migration, etc.?
+If so, the hourly_wage needs to be converted to a monthly wage to be checked against l10n_in_basic_value (?)
+-> Update: it has been CANCELLED
+
+** Talk with David PO
+***  Should ask suga for minimum wage (the monthly, the hourly and the fixed one) and use those values instead
+***  The constraint will have to be applied to all wage types. Not just monthly
+***  Do not add case at right of payroll tab
+***  Remove "From l10n_basic_value" from ui error message
+***  The test will have to be changed accordingly
+***  Migrate it all to 19.0 (19.1?)
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/5042323][[Payroll] Work entries]]
+=-m hr_payroll=
+The code that check if the work entry is not validated before deletion can be found at:
+- [[project:community/addons/hr_work_entry/static/src/views/work_entry_calendar/work_entry_calendar_controller.js::151]] (for work entries view from employees)
+  - [[project:enterprise/hr_work_entry_enterprise/static/src/work_entries_gantt_renderer.js::272]] (for work entries view from payroll)
+
+* CANCEL [[https://www.odoo.com/odoo/project/1251/tasks/4774528][[Attendance] Support Tolerance-Based Extra Hours Calculation Without Active Contract]]
+=-m hr_attendance,hr_holidays,hr_contract=
+=community/addons/hr_holidays/static/src/dashboard/time_off_card.xml= pour le format mauvais du time off dashboard
+** Review SUGA - May 12, 2025:
+38:00 / week = 7:36 hours a day
+So 10:00 = 10:00 - 7:36 = 2:24 hours of overtime
+
+On a 40h / week contract, extra hours seems legit
+*DO NOT* drop the DB! I have done tests.
+
+*The contract does not change anything.*
+It's just the *working hours* under _Employee/WorkInfo/Schedule/Working Hours_
+
+* DONE [[https://www.odoo.com/odoo/project/1251/tasks/4901052][[Salary Config] Allow fields of salary config to be archived]]
+#+begin_src bash :results silent
+../o --checkout-community master \
+     --checkout-enterprise master-hr_contract_salary-archivable_salaries-mlef >&2
+#+end_src
+**master**
+archiver = mettre: active = fields.boolean(default=false) dans model
+clean db = remove the fields you don't like (not a real dropdb _at all_)
+-i hr_contract_salary
+File where ribbon component is:
+[[project:community/addons/web/static/src/views/widgets/ribbon/ribbon.js::20][community/addons/web/static/src/views/widgets/ribbon/ribbon.js::20]]
+** DONE forgot ribbon on benefits model
+* CANCEL [[https://www.odoo.com/odoo/project/1251/tasks/4879294][[Payroll] When selecting employees from payrun, remove launch plan]]
+* Configuration
+#+name: Count number of tasks
+#+begin_src elisp :results none
+(save-excursion
+  (let ((state-counts (make-hash-table :test 'equal))
+        (tag-counts (make-hash-table :test 'equal)))
+
+    ;; Count headers by state
+    (goto-char (point-min))
+    (while (re-search-forward "^\\* \\([^[:space:]]+\\)" nil t)
+      (let ((word (match-string 1)))
+        (unless (string= word "Configuration")
+          (puthash "Total" (1+ (or (gethash "Total" state-counts 0) 0)) state-counts)
+          (puthash word (1+ (or (gethash word state-counts 0) 0)) state-counts))))
+
+    ;; Count tags from top-level headings only
+    (goto-char (point-min))
+    (while (re-search-forward "^\\* .*?\\(:[[:alnum:]_@#%:]+:\\)[[:space:]]*$" nil t)
+      (let ((tag-string (match-string 1)))
+        (dolist (tag (split-string tag-string ":" t))
+          (puthash tag (1+ (or (gethash tag tag-counts 0) 0)) tag-counts))))
+
+    ;; Display both sections in a scrollable buffer
+    (with-current-buffer (get-buffer-create "*Org Stats*")
+      (read-only-mode -1)
+      (erase-buffer)
+      (insert (concat "=== Tasks ===\n"
+                      (mapconcat
+                       (lambda (pair) (format "%s: %d" (car pair) (cdr pair)))
+                       (cl-loop for k being the hash-keys of state-counts
+                                using (hash-value v)
+                                collect (cons k v))
+                       "\n")))
+      (insert "\n\n")
+      (insert (concat "=== Tags ===\n"
+                      (mapconcat
+                       (lambda (pair) (format "%s: %d" (car pair) (cdr pair)))
+                       (cl-sort
+                        (cl-loop for k being the hash-keys of tag-counts
+                                 using (hash-value v)
+                                 collect (cons k v))
+                        #'> :key #'cdr)
+                       "\n")))
+      (goto-char (point-min))
+      (read-only-mode 1)
+      (display-buffer (current-buffer)))))
+#+end_src
+
+# Local Variables:
+# eval: (org-overview)
+# End:
