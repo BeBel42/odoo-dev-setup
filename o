@@ -63,6 +63,9 @@ $0 usage:
 		last factor in the list will be used. Defaults to 1000.
 	-c | --checkout <branch>
 		Checkout enterprise and community odoo repositories to <branch>
+	--detach
+        Makes all specified checkouts as detached checkouts.
+        To be combined with the --checkout flags.
 	-p | --pull
 		Pull community/enterprise odoo repositories to the latest changes.
 		This will be executed after \"--checkout\" flags if both are specified.
@@ -147,6 +150,7 @@ checkout_branch=""
 checkout_community=""
 checkout_enterprise=""
 checkout_upgrade=""
+detach_checkout=0
 pull_branch=0
 pull_upgrade=0
 rebase_branch=""
@@ -246,6 +250,7 @@ while [[ "$#" -gt 0 ]]; do
         shift
         ;;
     -p | --pull) pull_branch=1 ;;
+    --detach) detach_checkout=1 ;;
     --pull-upgrade) pull_upgrade=1 ;;
     -b | --bash) run_bash=1 ;;
     -u | --upgrade) upgrade=1 ;;

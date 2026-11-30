@@ -7,6 +7,7 @@
 #   project_dir, community_dir, enterprise_dir, upgrade_dir
 #   pull_branch, pull_upgrade
 #   checkout_branch, checkout_community, checkout_enterprise, checkout_upgrade
+#   detach_checkout
 
 # warn (but do not fail) when the repo at $1 has staged or unstaged changes
 # untracked files are ignored on purpose
@@ -303,6 +304,21 @@ rebase_current_branch() {
     echo "$current_branch has been rebased on $target_branch in $(pwd)"
 }
 
+# move the repository $1 onto the branch $2, detached when the global
+# detach_checkout is 1
+# a name that is not a branch (e.g. a tag or a sha) is checked out detached,
+# as git does
+checkout_branch_or_commit() {
+    local repo="$1" branch="$2"
+    if [[ $detach_checkout = 1 ]]; then
+        echo "Checking out $repo to $branch (detached)..."
+        git -C "$repo" checkout --detach "$branch"
+    else
+        echo "Checking out $repo to $branch..."
+        git -C "$repo" checkout "$branch"
+    fi
+}
+
 # checkout / pull the community, enterprise and upgrade repositories
 # refuses to run when a repo has staged or unstaged changes
 handle_branch_switch() {
@@ -327,6 +343,13 @@ handle_branch_switch() {
             continue
         fi
 
+        # a detached HEAD has no upstream branch to pull from
+        if [[ $detach_checkout = 1 && $should_pull = 1 && "$branch" != "" ]]; then
+            print_error "\"--detach\" and \"--pull\" cannot be combined for $dir:
+$branch would be checked out detached, so there is no branch to pull."
+            exit 1
+        fi
+
         cd "$dir" || exit 1
         if ! git diff --cached --quiet; then
             print_error "you cannot pull/checkout when there are staged changes in $dir."
@@ -349,8 +372,7 @@ handle_branch_switch() {
 
         cd "$dir" || exit 1
         if [[ $branch != "" ]]; then
-            echo "Checking out $dir to $branch..."
-            git checkout "$branch"
+            checkout_branch_or_commit "$dir" "$branch"
         fi
         if [[ $should_pull = 1 ]]; then
             current_branch="$(git rev-parse --abbrev-ref HEAD)"
