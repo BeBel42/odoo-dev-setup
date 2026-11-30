@@ -46,7 +46,7 @@ create_worktrees() {
     # paths, relative to the source worktree, symlinked into the new one
     local symlinked_paths=(
         "venv"
-        "notes/tasks.org"
+        "notes"
     )
     local src dest name path
     src="$(cd -- "$1" &>/dev/null && pwd)"
