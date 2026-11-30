@@ -63,8 +63,7 @@ create_worktrees() {
 
     for path in "${symlinked_paths[@]}"; do
         echo "Symlinking ./$path to the one of $src..."
-        mkdir -p "$(dirname "$dest/$path")"
-        ln -sfn "$src/$path" "$dest/$path"
+        rm -rf -- "$dest/$path" && ln -sfn "$src/$path" "$dest/$path"
     done
 
     echo "Worktree ready: $dest"
