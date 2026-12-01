@@ -70,6 +70,74 @@ create_worktrees() {
     echo "Worktree ready: $dest"
 }
 
+# changes that removing the worktree at $1 would throw away, one line per change
+# the repositories $2... are its sub repositories: being separate repositories,
+# git reports them as untracked files in $1, which is not a change of $1
+list_worktree_changes() {
+    local dest="$1" name excludes=()
+    shift
+    for name in "$@"; do
+        excludes+=(":(exclude)$name")
+    done
+    git -C "$dest" status --porcelain -- "${excludes[@]}"
+}
+
+# refuse to remove the worktree at $1 as long as it holds changes that would be
+# lost: edits of tracked files, staged changes and untracked files alike
+# a worktree that is not there has nothing to lose
+# the repositories $2... are its sub repositories, see list_worktree_changes
+ensure_worktree_is_clean() {
+    local dest="$1" changes
+    shift
+    [[ -d "$dest" ]] || return 0
+
+    changes="$(list_worktree_changes "$dest" "$@")"
+    [[ -z "$changes" ]] && return 0
+
+    print_error "refusing to remove the worktree $dest, it holds changes that would be lost:
+$changes"
+    return 1
+}
+
+# unregister the worktree at $1 of the repository $2 and delete its directory
+remove_worktree() {
+    local dest="$1" repo="$2"
+    if [[ ! -d "$dest" ]]; then
+        echo "no worktree at $dest, skipping"
+        return 0
+    fi
+
+    echo "Removing the worktree $dest..."
+    # git sees the sub repositories of the worktree as untracked files and would
+    # refuse the removal; they are removed on their own, beforehand
+    git -C "$repo" worktree remove --force "$dest"
+}
+
+# remove the worktree at the path $2 of the root repository $1, as well as the
+# worktrees of its sub repositories: git refuses to remove a worktree that still
+# contains one
+remove_worktrees() {
+    local src="$1" path="$2" dest name dirty=0 sub_repos=()
+    # relative paths are taken from the project directory, where the script runs
+    dest="$(realpath -m -- "$path")"
+    mapfile -t sub_repos < <(list_sub_repositories "$src")
+
+    # check everything upfront: refusing the removal once the sub repositories
+    # are gone would leave the worktree half removed
+    for name in "${sub_repos[@]}"; do
+        ensure_worktree_is_clean "$dest/$name" || dirty=1
+    done
+    ensure_worktree_is_clean "$dest" "${sub_repos[@]}" || dirty=1
+    [[ $dirty = 0 ]] || return 1
+
+    # the sub repositories have to go first, git refuses to remove a worktree
+    # that still holds one
+    for name in "${sub_repos[@]}"; do
+        remove_worktree "$dest/$name" "$src/$name"
+    done
+    remove_worktree "$dest" "$src"
+}
+
 # paths of the worktrees of $1 that git considers prunable
 list_prunable_worktrees() {
     local repo="$1" line path=""

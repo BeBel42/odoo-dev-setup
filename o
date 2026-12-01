@@ -121,6 +121,8 @@ $0 usage:
     --worktree <new_worktree_path>
         Creates a new worktree from the original root worktree specified by
         '--worktree-src-path'. Also creates a new worktree for each sub-repository
+    --remove-worktree <path_to_worktree>
+        Removes the worktree at <path_to_worktree> and its sub worktrees
     --sync-wortkrees
        Rebases all the parent repo's worktrees onto \"--worktree-src-path\"'s HEAD
     --prune-worktrees
@@ -157,6 +159,7 @@ rebase_branch=""
 setup=0
 worktree_src_path="$project_dir"
 worktree_path=""
+worktree_remove_path=""
 should_sync_worktrees=0
 worktree_prune=0
 template=""
@@ -245,6 +248,10 @@ while [[ "$#" -gt 0 ]]; do
         worktree_path="$2"
         shift
         ;;
+    --remove-worktree)
+        worktree_remove_path="$2"
+        shift
+        ;;
     --restore)
         restore_path="$2"
         shift
@@ -311,6 +318,17 @@ export COMPOSE_PROJECT_NAME="odoo-dev_${INSTANCE_NAME}"
 if [[ "$worktree_path" != "" ]]; then
     echo '"--worktree" has been specified. Creating the new worktrees...'
     create_worktrees "$worktree_src_path" "$worktree_path"
+    exit 0
+fi
+
+# Delete a worktree of the whole project
+if [[ "$worktree_remove_path" != "" ]]; then
+    echo '"--remove-worktree" has been specified. Removing the worktrees...'
+    if ! remove_worktrees "$worktree_src_path" "$worktree_remove_path"; then
+        print_error "nothing has been removed. Commit, stash or discard the
+changes listed above, then run the command again."
+        exit 1
+    fi
     exit 0
 fi
 
