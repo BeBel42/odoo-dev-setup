@@ -2,3 +2,6 @@
 
 - This projects is the Odoo codebase. Load the relevant skills.
 - The user is a developer that work on HR-related tasks.
+- This project uses the workspace structure. Each folder is a different workspace.
+- Multiple Odoo instances can run at the same time. One per workspace.
+- Odoo instances are ran using the =./o= script. They are launched in docker containers.
