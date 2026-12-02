@@ -5,4 +5,4 @@
 - This project uses the workspace structure. Each folder is a different workspace.
 - Multiple Odoo instances can run at the same time. One per workspace.
 - Odoo instances are ran using the =./o= script. They are launched in docker containers.
-- If the file =.agents/TASK.org= exists from the project/worktree root, load it. It contains useful information, and the spec about the task the current worktree is supposed to accomplish.
+- If the file =<project_root>/.agents/TASK.org= exists, load it. It contains useful information, and the spec about the task the current worktree is supposed to accomplish.

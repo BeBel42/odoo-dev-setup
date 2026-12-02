@@ -306,10 +306,11 @@ proxy_compose_file="$project_dir"/docker/proxy/docker-compose.yml
 instance_name="$(basename "$project_dir")"
 instance_name="${instance_name,,}"
 instance_name="${instance_name//[^a-z0-9_-]/_}"
-# docker rejects hostnames over 64 bytes. So we truncate it and add a hash instead
-if [[ ${#instance_name} -gt 64 ]]; then
+# docker's embedded DNS stops resolving names of 64 bytes and more
+# So we truncate it and add a hash
+if [[ ${#instance_name} -gt 63 ]]; then
     instance_hash="$(printf '%s' "$instance_name" | md5sum | cut -d' ' -f1)"
-    instance_name="${instance_name:0:59}-${instance_hash:0:4}"
+    instance_name="${instance_name:0:58}-${instance_hash:0:4}"
 fi
 export INSTANCE_NAME="$instance_name"
 export COMPOSE_PROJECT_NAME="odoo-dev_${INSTANCE_NAME}"
