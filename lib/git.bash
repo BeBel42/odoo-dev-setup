@@ -20,16 +20,45 @@ $changes"
     fi
 }
 
+# refuse to create a worktree at the path $1 when something is already there
+ensure_worktree_dest_is_free() {
+    local dest="$1"
+    [[ -e "$dest" ]] || return 0
+    print_error "\"$dest\" already exists, refusing to create a worktree there."
+    exit 1
+}
+
+# name of the branch a worktree at the path $1 is put on: the name of its
+# directory, e.g. ".../20.0-hr_payroll-fix-mlef" -> "20.0-hr_payroll-fix-mlef"
+worktree_branch_name() {
+    basename "$(realpath -m -- "$1")"
+}
+
 # create a detached worktree of the repository $1 at the path $2
 add_detached_worktree() {
     local repo="$1" dest="$2"
-    if [[ -e "$dest" ]]; then
-        print_error "\"$dest\" already exists, refusing to create a worktree there."
-        exit 1
-    fi
+    ensure_worktree_dest_is_free "$dest"
     warn_if_repo_dirty "$repo"
     echo "Creating detached worktree of $repo at $dest..."
     git -C "$repo" worktree add --detach "$dest" HEAD
+}
+
+# create a worktree of the repository $1 at the path $2, on the branch named
+# after the directory of $2: the branch is reused when it already exists, else
+# it is started at the HEAD of $1
+add_branch_worktree() {
+    local repo="$1" dest="$2" branch
+    ensure_worktree_dest_is_free "$dest"
+    warn_if_repo_dirty "$repo"
+
+    branch="$(worktree_branch_name "$dest")"
+    if git -C "$repo" show-ref --verify --quiet "refs/heads/$branch"; then
+        echo "Creating worktree of $repo at $dest on the existing branch $branch..."
+        git -C "$repo" worktree add "$dest" "$branch"
+    else
+        echo "Creating worktree of $repo at $dest on the new branch $branch..."
+        git -C "$repo" worktree add -b "$branch" "$dest" HEAD
+    fi
 }
 
 # every direct subdirectory of $1 that is a git repository
@@ -43,6 +72,8 @@ list_sub_repositories() {
 
 # create a worktree of the root repository $1 (and of each of its sub
 # repositories) at the path $2, then set the new worktree up
+# the root worktree is put on the branch named after $2, the sub repositories
+# are left detached: each of them carries its own odoo version
 create_worktrees() {
     # paths, relative to the source worktree, symlinked into the new one
     local symlinked_paths=(
@@ -54,7 +85,7 @@ create_worktrees() {
     # a bare name is created next to the source worktree
     [[ "$dest" != */* ]] && dest="$(dirname "$src")/$dest"
 
-    add_detached_worktree "$src" "$dest"
+    add_branch_worktree "$src" "$dest"
     dest="$(cd -- "$dest" &>/dev/null && pwd)"
 
     for name in $(list_sub_repositories "$src"); do
