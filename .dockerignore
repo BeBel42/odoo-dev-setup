@@ -1,5 +1,7 @@
 docker/volumes/
-community/
+community/*
+!community/setup/
+!community/debian/
 enterprise/
 upgrade/
 documentation/
