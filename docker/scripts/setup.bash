@@ -7,6 +7,9 @@ cd "$ODOO_DIR"
 read -rp 'Full name (used for `git config`): ' FULL_NAME
 read -rp 'Odoo n-gram (used for `git config`): ' NGRAM
 
+# older history is dropped to keep the repos small
+SHALLOW_SINCE="2025-01-01"
+
 # clone and setup each project
 for i in community enterprise upgrade upgrade-util documentation; do
     echo "Setting up $i project..."
@@ -14,7 +17,8 @@ for i in community enterprise upgrade upgrade-util documentation; do
     CLONE_URL="git@github.com:odoo/$([[ $i == 'community' ]] && echo "odoo.git" || echo "$i.git")"
     # NB: in a linked worktree, ".git" is a file, not a directory
     if [ ! -e "$ODOO_DIR/$i/.git" ]; then
-        git clone "$CLONE_URL" "$ODOO_DIR/$i"
+        git clone --shallow-since="$SHALLOW_SINCE" --single-branch \
+            --branch master "$CLONE_URL" "$ODOO_DIR/$i"
     fi
 
     # need to go into repo to setup git

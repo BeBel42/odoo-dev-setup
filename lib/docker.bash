@@ -40,7 +40,16 @@ compose_down() {
     dc down --remove-orphans
 }
 
+# podman refuses to bind-mount missing host paths, and these are not in git
+# (fresh clones and new worktrees)
+ensure_mount_dirs() {
+    mkdir -p "$project_dir"/{community,enterprise,tutorials,upgrade} \
+        "$project_dir"/{upgrade-util,documentation,venv} \
+        "$project_dir"/docker/volumes/{db,.odoo-share,screenshots}
+}
+
 start_db() {
+    ensure_mount_dirs
     echo "Starting db container..."
     dc up -d db
 }
@@ -114,12 +123,14 @@ run_odoo() {
 # full project setup through the setup container
 setup_project() {
     echo '"--setup" specified. Calling setup container...'
+    ensure_mount_dirs
     dc run --build --remove-orphans setup
-    # files created from the container are owned by root, take them back
-    echo "Setting owner of project to $USER..."
-    sudo chown -R "$USER:$USER" .
     ln -s --force ./community/ruff.toml ./ruff.toml
-    echo 'Creating ../notes worktree...'
-    git worktree add ../notes notes
+    if ! [[ -e ../notes ]]; then
+        echo 'Creating ../notes worktree...'
+        git worktree add ../notes notes
+    else
+        echo '../notes directory already exists. Skipping the ../notes worktree creation.'
+    fi
     echo "Done setting up project."
 }

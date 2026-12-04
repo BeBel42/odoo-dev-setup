@@ -13,12 +13,13 @@ This Odoo project is organized as a set of worktrees: one worktree per branch na
 
 Each Odoo instance sits behind a reverse proxy that routes requests by hostname:
 
-| Hostname | Destination |
-| --- | --- |
-| `http://<workspace_name>.localhost` | The instance belonging to the workspace named `<workspace_name>` |
-| `http://localhost` | An index page listing every available Odoo instance, with a link to each one |
+| Hostname                                 | Destination                                                                  |
+|------------------------------------------|------------------------------------------------------------------------------|
+| `http://<workspace_name>.localhost:8080` | The instance belonging to the workspace named `<workspace_name>`             |
+| `http://localhost:8080`                  | An index page listing every available Odoo instance, with a link to each one |
 
 If a workspace name is too long, it may be truncated. In that case a hash is appended to the end of the name — a constraint imposed by Docker.
+Don't hesitate to check the index page to find the correct url for the current workspace.
 
 ## Connecting to the PostgreSQL database
 
@@ -28,15 +29,15 @@ Each workspace has its own PostgreSQL database, so that instances stay isolated 
 
 Demo user, with limited privileges (Marc Demo):
 
-| Field | Value |
-| --- | --- |
+| Field    | Value  |
+|----------|--------|
 | username | `demo` |
 | password | `demo` |
 
 Admin user, with the most privileges (Mitchell Admin) — use this one by default:
 
-| Field | Value |
-| --- | --- |
+| Field    | Value   |
+|----------|---------|
 | username | `admin` |
 | password | `admin` |
 

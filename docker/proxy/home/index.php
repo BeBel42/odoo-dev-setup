@@ -1,11 +1,11 @@
 <?php
 // lists the odoo instances currently attached to the proxy network, so the
-// user can pick one; discovery is done through the docker api because
-// instances come and go with the worktrees
-const SOCKET = '/var/run/docker.sock';
+// user can pick one; discovery is done through podman's docker-compatible api
+// because instances come and go with the worktrees
+const SOCKET = '/run/podman/podman.sock';
 const NETWORK = 'odoo-proxy-network';
 
-function docker_get(string $path): array
+function api_get(string $path): array
 {
     $sock = stream_socket_client('unix://' . SOCKET, $errno, $errstr, 5);
     if (!$sock) {
@@ -24,7 +24,7 @@ function instances(): array
 {
     $filters = urlencode(json_encode(['network' => [NETWORK]]));
     $names = [];
-    foreach (docker_get("/containers/json?filters=$filters") as $container) {
+    foreach (api_get("/containers/json?filters=$filters") as $container) {
         $labels = $container['Labels'] ?? [];
         if (($labels['com.docker.compose.service'] ?? '') !== 'odoo') {
             continue;
@@ -42,6 +42,9 @@ function instances(): array
 }
 
 $instances = instances();
+// keep the port caddy is published on, so the links follow compose changes
+$port = parse_url('//' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), PHP_URL_PORT);
+$suffix = '.localhost' . ($port ? ":$port" : '');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -93,7 +96,7 @@ $instances = instances();
 	  <?php else: ?>
 	<ul>
 	  <?php foreach ($instances as $name): ?>
-	  <?php $subdomain = htmlspecialchars($name) . '.localhost'; ?>
+	  <?php $subdomain = htmlspecialchars($name . $suffix); ?>
 	  <li>
 		<a href="//<?= $subdomain ?>/"><?= htmlspecialchars($name) ?></a>
 		<div class="actions">

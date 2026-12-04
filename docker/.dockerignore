@@ -1,0 +1,4 @@
+# Build context of docker/Dockerfile.setup is docker/.
+# volumes/ holds container data owned by rootless podman subuids,
+# which the build can't read (and doesn't need).
+volumes/
