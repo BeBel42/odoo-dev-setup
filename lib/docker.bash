@@ -37,7 +37,7 @@ proxy_down() {
 }
 
 compose_down() {
-    dc down --remove-orphans
+    dc down --remove-orphans "$@"
 }
 
 # podman refuses to bind-mount missing host paths, and these are not in git

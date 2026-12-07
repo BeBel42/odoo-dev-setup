@@ -1,8 +1,14 @@
 #+title: Project LLM Instructions
 
-- This projects is the Odoo codebase. Load the relevant skills.
-- The user is a developer that work on HR-related tasks.
-- This project uses the workspace structure. Each folder is a different workspace.
-- Multiple Odoo instances can run at the same time. One per workspace.
-- Odoo instances are ran using the =./o= script. They are launched in docker containers.
-- If the file =<project_root>/.agents/TASK.org= exists, load it. It contains useful information, and the spec about the task the current worktree is supposed to accomplish.
+* Context
+- This project is the Odoo codebase. Load the relevant skills.
+- The user is a developer who works on HR-related tasks.
+
+* Workspace structure
+- This project uses a workspace structure: each folder is a separate workspace.
+- Multiple Odoo instances can run at the same time, one per workspace.
+- Odoo instances are run with the =./o= script and launched as podman containers.
+
+* Task file
+- If the file =<project_root>/.agents/TASK.org= exists, load it. It contains useful information and the spec for the task this worktree is supposed to accomplish.
+- Once you have completed the task or made changes, append a very concise, timestamped summary of what you did to =TASK.org=, so that the next person or LLM reading it has the context of the changes.

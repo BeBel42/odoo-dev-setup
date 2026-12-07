@@ -12,6 +12,11 @@ notify_script_finished() {
     if [[ $disable_notifications = 1 ]]; then
         return
     fi
+    # sudo drops the bus address: as another user (--user), the
+    # notification could not reach the desktop session anyway
+    if [[ -z ${DBUS_SESSION_BUS_ADDRESS:-} ]]; then
+        return
+    fi
     odoo_icon_path="$project_dir/images/odoo_logo_small.png"
     if type notify-send 1>/dev/null 2>&1; then
         notify-send "Odoo" "Script execution finished" -t 2000 -u critical -i "$odoo_icon_path"

@@ -130,6 +130,8 @@ $0 usage:
         sub-repositories) whose directory has been removed
     --disable-notifications
         Disable the notifications the script can emit (e.g.: when it exits)
+    --user <user>
+        Runs the whole script as <user> through sudo. Defaults to \"sandbox\"
 	-h | --help
 		Show this help prompt."
 }
@@ -180,6 +182,10 @@ installed=0
 installers=0
 restore_path=""
 disable_notifications=0
+run_user="sandbox"
+
+# kept to re-execute the script as $run_user
+script_args=("$@")
 
 # parse script parameters
 while [[ "$#" -gt 0 ]]; do
@@ -256,6 +262,10 @@ while [[ "$#" -gt 0 ]]; do
         restore_path="$2"
         shift
         ;;
+    --user)
+        run_user="$2"
+        shift
+        ;;
     -p | --pull) pull_branch=1 ;;
     --detach) detach_checkout=1 ;;
     --pull-upgrade) pull_upgrade=1 ;;
@@ -295,6 +305,18 @@ done
 if [[ $help = 1 ]]; then
     usage
     exit 0
+fi
+
+if [[ "$(id -un)" != "$run_user" ]]; then
+    if ! run_user_uid="$(id -u "$run_user" 2>/dev/null)"; then
+        print_error "user \"$run_user\" does not exist"
+        exit 1
+    fi
+    echo "Running as \"$run_user\"..."
+    # sudo drops XDG_RUNTIME_DIR, which rootless podman needs for its socket
+    exec sudo -u "$run_user" -H \
+        XDG_RUNTIME_DIR="/run/user/$run_user_uid" \
+        "$project_dir/o" "${script_args[@]}"
 fi
 
 trap "notify_script_finished" EXIT
