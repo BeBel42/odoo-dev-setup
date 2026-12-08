@@ -4,6 +4,7 @@ description: Use this skill when writing an Odoo test
 ---
 
 # Writing Odoo tests
+- The company CEO warned every employee that tests are overloading CI. Try to only create essential tests and skip what could be overkill to do.
 
 ## Languages
 - Unless explicitly testing for a translation, don't use translation functions like `self.env._()` to assert or compare strings. Default to english unless asked otherwise.

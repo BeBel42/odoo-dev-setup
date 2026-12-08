@@ -364,7 +364,7 @@ fi
 
 # Move the HEAD of every worktree to the one of the source worktree
 if [[ $should_sync_worktrees = 1 ]]; then
-    echo '"--sync_worktrees" has been specified. Syncing all the worktrees...'
+    echo '"--sync-worktrees" has been specified. Syncing all the worktrees...'
     sync_worktrees "$worktree_src_path"
     exit 0
 fi
